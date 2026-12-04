@@ -1,7 +1,7 @@
 /* HOMEPAGES */
 .home_hero {
     width: 100%;
-    background-image: url(./hero_background.jpg);
+    background-image: url(/static/hero_background.jpg);
     height: 90vh;
     display: flex;
     align-items: center;
@@ -53,6 +53,7 @@
     border-radius: 16px;
     background-color: #efd372;
     width: max-content;
+
   }
   
   .yellow_btn:hover {
@@ -87,9 +88,9 @@
     display: flex;
     justify-content: center;
     align-items: center;
-    margin-top: 100px;
+    padding-top: 100px;
     gap: 30px;
-    margin-bottom: 50px;
+    padding-bottom: 50px;
   }
   
   .home_natural {
@@ -151,8 +152,9 @@
   
   .home_about {
     /* height: 120vh; */
-    padding: 70px 0;
+    padding: 100px 0;
     background-color: #f8f7f7;
+    background: #fff;
     /* margin-bottom: 200px; */
     display: flex;
     justify-content: center;
@@ -222,6 +224,7 @@
     align-items: center;
     transition: 0.4s ease;
     gap: 10px;
+    width: max-content;
   }
   
   .blue_btn p {
@@ -265,12 +268,18 @@
   }
   
   /* HOME PRODUCTS */
+  .container_home_product{
+    width: 80%;
+    max-width: 1600px;
+    margin: 0 auto;
+  }
   .home_our_products {
     display: flex;
     justify-content: center;
     align-items: center;
     flex-direction: column;
     padding: 100px 0;
+    background: #f9f8f8;
   }
   
   .home_our_products .title {
@@ -289,30 +298,31 @@
     gap: 50px;
   }
   
-  :root {
+  /* :root {
     --products-gap: 20px;
     --products-per-row: 4;
-  }
+  } */
   
   .home_products {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: var(--products-gap);
+    
+    gap: 30px;
+    
+    display: grid;
+  grid-template-columns: 25% 25% 25% 25%;
   }
   
   .home_products a {
     background: #f9f8f8;
     border-radius: 30px;
-    width: calc(
+    /* width: calc(
       100% / var(--products-per-row) -
         (var(--products-gap) - var(--products-gap) / var(--products-per-row))
-    );
+    ); */
     overflow: hidden;
     position: relative;
     padding: 20px;
     height: 400px;
+    background: #fff;
     /* margin-bottom: 20px;
         padding: 30px 30px 20px;
         border-radius: 30px;
@@ -428,12 +438,14 @@
   }
   
   /* CUSTOMER */
-  
+  .swiper-button-next::after{
+   font-size: 10px;
+  }
   .home_customer_big_background {
     /* margin-top: 100px; */
     padding-top: 100px;
     padding-bottom: 120px;
-    background-image: url(/customer-background.jpg);
+    background-image: url(static/customer-background.jpg);
     background-position: 50% 50%;
     background-size: cover;
     background-repeat: no-repeat;
@@ -489,6 +501,7 @@
     line-height: 1.8;
     font-weight: 400;
     text-align: center;
+    margin: 10px;
   }
   
   .home_customer_content h4 {
@@ -610,6 +623,7 @@
         padding: 30px 30px 20px;
         border-radius: 30px;
         background-color: #f9f8f8; */
+        background: #fff;
   }
   .offer_title_button {
     padding-top: 50px;

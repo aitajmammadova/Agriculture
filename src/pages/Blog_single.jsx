@@ -5,32 +5,31 @@ function Blog_single() {
     const {id}=useParams();
     const [data,setData]=useState([])
     useEffect(()=>{
-        fetch(`http://localhost:1313/blog-singles/${id}`)
+        fetch(`http://127.0.0.1:8000/blogs/detail/${id}`)
         .then((a)=>a.json ())
         .then((a)=> setData(a))
     },[])
-  
+    // const date=data.created_at.getDay()
     console.log(data)
 
   return (
     <>
      
-        <section className="blog_single_first position">
+        <section className="blog_single_first position full-container">
             <img src={data.image}/>
             <div className ="blog_single_prds">
                 <div className ="blog_single_prd">
                     <div className="blog_single_info">
-                        <h3>Posted On: <span className="p"> January 6, 2022</span></h3>
+                    <h3>Posted On: <span className="p"> {data.created_at_display}</span></h3>
                         <div className="flex">
                             <i className="fa-solid fa-user"></i>
-                            <p className="p">{data.farmer}</p>
+                            <p className="p"> {data.writer}</p>
                         </div>
                     </div>
                     <div className="blog_research">
                         <h2 className="h2">{data.header}</h2>
-                        <p className="p">Established fact that a reader will be distracted by the readable content of a page when
-                            looking a layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution
-                            of letters, as opposed</p>
+                        {/* summary */}
+                          <p className="p">{data.summary}</p>
                     </div>
                 </div>
             </div>
@@ -40,34 +39,44 @@ function Blog_single() {
      <section className="blog_empty"></section>
     <section className="blog_single_second">
         <div className="blog_single_container">
-            <p className="p">Uniquely matrix economically sound value through cooperative technology. Competently parallel task fully researched data and enterprise process improvements. Collaboratively expedite quality manufactured products via client-focused results quickly communicate enabled technology and turnkey leadership skills. Uniquely enable accurate supply chains rather than
-            friction technology.</p>
-            <h2>Preferred Form of Vitamin D?</h2>
-            <p className="p">t is a long established fact that a reader will be distracted by the readable content of a page
-                when looking a layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution
-                of letters, as opposed to using 'Content here, content here', making it look like readable English.
-                <br></br></p>
-            <ul className="blog_single_ul_circle">
-                <li className="p">Publishing packages and web pageLorem Ipsum as their default</li>
-                <li className="p">Content here, content here', making it look like readable</li>
-                <li className="p">Packages and web pageLorem Ipsum as their default</li>
-            </ul>
-            <div className="blog_single_div">
-                <h3>“The first rule of any organic used in a business is that nature applied to an efficient operation will magnify the
-                efficiency. The second is that organic applied to an inefficient operation will magnify the health.”</h3>
-            </div>
-            <h2>Make perfect organic product with us</h2>
-            <p className="p">t is a long established fact that a reader will be distracted by the readable content of a page
-                when looking a layout. The point of using Lorem Ipsum is that it has a more-or-less normal distribution
-                of letters, as opposed to using 'Content here, content here', making it look like readable English.
-                <br></br></p >
-    <ol className="blog_single_ol_order">
-      <li className="p">Publishing packages and web pageLorem Ipsum as their default</li>
-      <li className="p">Content here, content here', making it look like readable</li>
-      <li className="p">Packages and web pageLorem Ipsum as their default</li>
-      <li className="p">more-or-less normal distribution of letters</li>
-    </ol>
+{/*             
+            <h2>{data.title}</h2>
+            <p className="p">{data.context}</p> */}
+
+            <h2>{data.titlefirst}</h2>
+            <p className="p">{data.contextfirst}</p>
+                   
+            <h2>{data.titlesecond}</h2>
+            <p className="p">{data.contextsecond}</p>
+            {data.addition_image?(
+                <img src={data.addition_image}></img>
+            ):
+            (
+                <></>
+            )
+        }
+
+            {data.titlethird ? (
+                <>
+            <h2>{data.titlethird}</h2>
+            <p className="p">{data.contextthird}</p>
+                {data.titlefourth?(
+                    <>
+                    <h2>{data.titlefourth}</h2>
+            <p className="p">{data.contextfourth}</p>
+                    </>
+                ):
+                (<></>)
+                }
+
+            </>
+            ):
+            (
+                <></>
+            )
+            }
              
+
         </div >
     </section >
     </>

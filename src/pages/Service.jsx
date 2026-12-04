@@ -1,94 +1,91 @@
 import React from 'react'
+import { Link } from "react-router-dom";
 import { useState } from "react";
 import Video from '../components/Video';
 function Services() {
   const [videoShown, setVideoShown] = useState(false);
   return (
     <>
-      <section class="services_banner"></section>
+      <section className="services_banner full-container"></section>
 
-      <section class="service_main container">
-        <div class="service_title">
+      <section className="service_main container">
+        <div data-aos="fade-up" className="service_title">
           <h5>What we Grow</h5>
           <h3>Better Agriculture for Better Future</h3>
         </div>
 
-        <div class="service_inner">
-          <div class="service_product_about">
-            <ul class="service_content1">
-              <li>
-                <img src="/icons/service_icon1.svg" />
+        <div className="service_inner">
+          <div className="service_product_about">
+            <ul className="service_content1">
+              <li data-aos="fade-up">
+                <img src="/static/icons/service_icon1.svg" />
                 <h2>Dairy Products</h2>
                 <p>
-                  Sed ut perspiciatis unde omnis iste natus error sit voluptat
-                  accusantium doloremqlaudantium. Sed ut perspiciatis
+                Organic dairy products,  come from cows that are raised without the use of antibiotics and synthetic growth hormones, and genetically modified organisms (GMOs).
                 </p>
-              </li>
-              <li>
-                <img src="/icons/service_icon2.svg" />
+              </li >
+              <li data-aos="fade-up">
+                <img src="/static/icons/service_icon2.svg" />
                 <h2>Store Services</h2>
                 <p>
-                  Sed ut perspiciatis unde omnis iste natus error sit voluptat
-                  accusantium doloremqlaudantium. Sed ut perspiciatis
+                Our store offers a wide variety of organic products, including fresh produce, dairy products, meats, and pantry items, all of which are sourced from local, organic farmers and producers.
                 </p>
               </li>
-              <li>
-                <img src="/icons/service_icon3.svg" />
+              <li data-aos="fade-up" >
+                <img src="/static/icons/service_icon3.svg" />
                 <h2>Delivery Services</h2>
                 <p>
-                  Sed ut perspiciatis unde omnis iste natus error sit voluptat
-                  accusantium doloremqlaudantium. Sed ut perspiciatis
+                Our delivery service provides a convenient way for you to receive your favorite organic products without leaving the comfort of your home.
                 </p>
               </li>
             </ul>
-            <div class="service_image">
-              <img src="/service_product.png" />
+            <div className="service_image">
+              <img src="/static/service_product.png" />
             </div>
-            <ul class="service_content2">
-              <li>
-                <img src="/icons/service_icon4.svg" />
+            <ul className="service_content2">
+              <li data-aos="fade-up">
+                <img src="/static/icons/service_icon4.svg" />
                 <h2>Agricultural Services</h2>
                 <p>
-                  Sed ut perspiciatis unde omnis iste natus error sit voluptat
-                  accusantium doloremqlaudantium. Sed ut perspiciatis
+                Our team of expert agricultural specialists provides personalized support to organic farmers, offering guidance and advice tailored to their specific needs.
                 </p>
               </li>
-              <li>
-                <img src="/icons/service_icon5.svg" />
+              <li data-aos="fade-up">
+                <img src="/static/icons/service_icon5.svg" />
                 <h2>Organic Products</h2>
                 <p>
-                  Sed ut perspiciatis unde omnis iste natus error sit voluptat
-                  accusantium doloremqlaudantium. Sed ut perspiciatis
+                Organic products are grown and processed without the use of synthetic pesticides or other harmful chemicals, making them a healthier choice for both people and the environment.
                 </p>
               </li>
-              <li>
-                <img src="/icons/service_icon6.svg" />
+              <li data-aos="fade-up" >
+                <img src="/static/icons/service_icon6.svg" />
                 <h2>Fresh Vegetables</h2>
                 <p>
-                  Sed ut perspiciatis unde omnis iste natus error sit voluptat
-                  accusantium doloremqlaudantium. Sed ut perspiciatis
+                Fresh vegetables are a key component of a healthy diet, providing essential vitamins, minerals, and fiber to support overall health and well-being.
                 </p>
               </li>
             </ul>
           </div>
-          <button class="blue_btn">
+          <Link to="/service-single">
+               <button className="blue_btn">
             <p>Explore More</p>
-            <i class="fa-solid fa-circle-arrow-right"></i>
+            <i className="fa-solid fa-circle-arrow-right"></i>
           </button>
+            </Link>
+         
         </div>
       </section>
 
-      <section class="service_video_bg">
-        <div class="service_video_content container">
-          <div class="service_title">
+      <section className="service_video_bg full-container">
+        <div className="service_video_content container">
+          <div data-aos="fade-up" className="service_title">
             <h5>Organic Only</h5>
             <h3>Everyday Fresh & Clean</h3>
-            <p>They believe us and we are successful in fulfilling their believes. They play a vital role in our success.
-              Each and everyone is most important to us and also for our success.</p>
+            <p>Organic foods are grown without the use of synthetic pesticides and fertilizers, making them a healthier and more sustainable option for both the environment and our bodies.</p>
           </div>
-          <div class="video_play_btn">
-            <a onClick={() => setVideoShown(!videoShown)} class="video_play_circle" >
-              <div class="play_img"> <img src="/play_btn.svg" /> </div>
+          <div data-aos="fade-up" className="video_play_btn">
+            <a onClick={() => setVideoShown(!videoShown)} className="video_play_circle" >
+              <div className="play_img"> <img src="/static/play_btn.svg" /> </div>
 
             </a>
           </div>

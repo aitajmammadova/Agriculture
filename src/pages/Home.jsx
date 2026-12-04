@@ -2,7 +2,8 @@ import { Link } from "react-router-dom";
 import React, { useEffect, useState } from "react";
 import Product from "../components/Product";
 import { Swiper, SwiperSlide } from "swiper/react";
-
+import "swiper/css/autoplay";
+import { Autoplay, EffectFade } from "swiper";
 // Import Swiper styles
 import "swiper/css";
 import "swiper/css/navigation";
@@ -14,18 +15,24 @@ import { Navigation } from "swiper";
 function Home() {
   const [products, setProducts] = useState([]);
   useEffect(() => {
-    fetch("http://localhost:1313/products")
+    fetch("http://127.0.0.1:8000/shop-product/list/")
       .then((a) => a.json())
       .then((a) => setProducts(a));
   }, []);
+  const [blogs, setBlogs] = useState([])
+  useEffect(() => {
+    fetch("http://127.0.0.1:8000/blogs/list/")
+      .then((a) => a.json())
+      .then((a) => setBlogs(a))
+  }, [])
   return (
     <>
-      <section className="home_hero">
+      <section className="home_hero full-container">
         <div className="container">
           <div className="home_hero_content">
             <div className="home_title">
               <h5>100% Natural Food</h5>
-              <h3>Choose the best healthier way of life</h3>
+              <h3>Choose the best healthier way of life.</h3>
             </div>
             <Link to="/about">
               <button className="yellow_btn">
@@ -38,8 +45,8 @@ function Home() {
       </section>
 
       <section className="home_natural_offer container">
-        <div className="home_natural">
-          <img src="/home_natural.png" />
+        <div data-aos="fade-right" className="home_natural">
+          <img src="static/home_natural.png" />
           <div className="title">
             <h5>Natural!!</h5>
             <h4>
@@ -48,8 +55,8 @@ function Home() {
             </h4>
           </div>
         </div>
-        <div className="home_offer">
-          <img src="/home_offer.png" />
+        <div data-aos="fade-left" className="home_offer">
+          <img src="static/home_offer.png" />
           <div className="title">
             <h5>Offer!!</h5>
             <h4>
@@ -61,50 +68,52 @@ function Home() {
         </div>
       </section>
 
-      <section className="home_about">
+      <section className="home_about full-container">
         <div className="home_about_inner container">
-          <div className="home_about_image">
-            <img src="/home-about-img.png" />
+          <div data-aos="fade-up" className="home_about_image">
+            <img src="static/home-about-img.png" />
           </div>
           <div className="home_about_content">
-            <div className="home_title">
+            <div data-aos="fade-up" className="home_title">
               <h5>About Us</h5>
               <h3>We Believe in Working Accredited Farmers</h3>
               <p>
-                Simply dummy text of the printing and typesetting industry.
-                Lorem had ceased to been the industry's standard dummy text ever
-                since the 1500s, when an unknown printer took a galley.
+                Many people believe that organic foods are healthier because
+                they are grown without the use of harmful pesticides and
+                fertilizers. Organic farming practices prioritize sustainability
+                and biodiversity, making organic foods a more environmentally
+                responsible choice
               </p>
             </div>
             <div className="home_about_points">
-              <div className="point1">
+              <div data-aos="fade-up" className="point1">
                 <div className="point_img">
-                  <img src="/home_about_icon1.png" />
+                  <img src="/static/home_about_icon1.png" />
                 </div>
 
                 <div className="point_text">
                   <h6>Organic Foods Only</h6>
                   <p>
-                    Simply dummy text of the printing and typesetting industry.
-                    Lorem Ipsum
+                    Choosing organic products is not only good for your health,
+                    but also for the environment.
                   </p>
                 </div>
               </div>
-              <div className="point2">
+              <div data-aos="fade-up" className="point2">
                 <div className="point_img">
-                  <img src="/home_about_icon2.png" />
+                  <img src="static/home_about_icon2.png" />
                 </div>
                 <div className="point_text">
                   <h6>Quality Standards</h6>
                   <p>
-                    Simply dummy text of the printing and typesetting industry.
-                    Lorem Ipsum
+                    Trust us to provide you with the best selection of organic
+                    products on the market.
                   </p>
                 </div>
               </div>
             </div>
             <Link to="/shop">
-              <button className="blue_btn">
+              <button data-aos="fade-up" className="blue_btn">
                 <p>Shop Now</p>
                 <i className="fa-solid fa-circle-arrow-right"></i>
               </button>
@@ -113,47 +122,50 @@ function Home() {
         </div>
       </section>
 
-      <section className="home_our_products container">
-        <div className="home_title">
-          <h5>Categories</h5>
-          <h3>Our Products</h3>
-        </div>
-        <div className="home_our_products_content">
-          <div className="home_products">
-            {products.slice(0, 8).map((a) => (
-              <Product data={a} key={a.id} />
-            ))}
+      <section data-aos="fade-up" className="home_our_products ">
+        <div className="container_home_product">
+          <div className="home_title">
+            <h5>Categories</h5>
+            <h3>Our Products</h3>
           </div>
-          <Link to="/shop">
-            <button className="blue_btn">
-              <p>Load More</p>
-              <i className="fa-solid fa-circle-arrow-right"></i>
-            </button>
-          </Link>
+          <div className="home_our_products_content">
+            <div className="home_products">
+              {products.slice(0, 8).map((a) => (
+                <Product data={a} key={a.id} />
+              ))}
+            </div>
+            <Link to="/shop">
+              <button className="blue_btn">
+                <p>Load More</p>
+                <i className="fa-solid fa-circle-arrow-right"></i>
+              </button>
+            </Link>
+          </div>
         </div>
       </section>
 
-      <section className="home_customer_big_background">
+      <section className="home_customer_big_background full-container">
         <div className="home_customer_section container">
-          <div className="home_title">
+          <div data-aos="fade-up" className="home_title">
             <h5>Testimonial</h5>
             <h3>What Our Customer Saying?</h3>
           </div>
 
-          <div className="home_customer_main">
+          <div data-aos="fade-up" className="home_customer_main">
             <Swiper
+              autoplay={{ delay: 4500 }}
+              modules={[Autoplay, Navigation]}
               navigation={true}
-              modules={[Navigation]}
-              classNameName="mySwiper"
+              className="mySwiper"
             >
               <SwiperSlide>
                 <div className="home_customer_inner">
                   <div className="home_customer_image">
-                    <img src="/client-image-2.jpg" />
+                    <img src="static/client-image-2.jpg" />
                   </div>
 
                   <div className="home_customer_rating">
-                    <img src="/stars.svg" />
+                    <img src="static/stars.svg" />
                   </div>
                   <div className="home_customer_content">
                     <p>
@@ -169,11 +181,11 @@ function Home() {
               <SwiperSlide>
                 <div className="home_customer_inner">
                   <div className="home_customer_image">
-                    <img src="/client-image-1.jpg" />
+                    <img src="static/client-image-1.jpg" />
                   </div>
 
                   <div className="home_customer_rating">
-                    <img src="/stars.svg" />
+                    <img src="static/stars.svg" />
                   </div>
                   <div className="home_customer_content">
                     <p>
@@ -191,7 +203,7 @@ function Home() {
 
           <div className="divider_line"></div>
 
-          <div className="home_statistics">
+          <div data-aos="fade-up" className="home_statistics">
             <div className="circle">
               <div className="circle_white_border"></div>
               <div className="home_static_content">
@@ -203,7 +215,7 @@ function Home() {
             <div className="circle">
               <div className="circle_white_border"></div>
               <div className="home_static_content">
-                <h2>285</h2>
+                <h2>35</h2>
                 <p>Active Product</p>
               </div>
             </div>
@@ -227,9 +239,9 @@ function Home() {
         </div>
       </section>
 
-      <section className="home_offer_blue">
+      <section className="home_offer_blue full-container">
         <div className="home_offer_organic container">
-          <div className="offer_title_button">
+          <div data-aos="fade-up" className="offer_title_button">
             <div className="home_title">
               <h5>Offer</h5>
               <h3>We Offer Organic For You</h3>
@@ -242,7 +254,7 @@ function Home() {
             </Link>
           </div>
 
-          <div className="home_offer_products">
+          <div data-aos="fade-up" className="home_offer_products">
             {products.slice(3, 7).map((a) => (
               <Product data={a} key={a.id} />
             ))}
@@ -250,65 +262,62 @@ function Home() {
         </div>
       </section>
 
-      <section className="home_eco">
+      <section className="home_eco full-container">
         <div className="home_eco_image">
-          <img src="/eco-image.jpg" />
+          <img src="static/eco-image.jpg" />
         </div>
 
         <div className="eco_white_content">
-          <div className="home_title">
+          <div data-aos="fade-up" className="home_title">
             <h5>Eco Friendly</h5>
             <h3>Econis is a Friendly Organic Store</h3>
           </div>
 
-          <div className="eco_list_item">
+          <div data-aos="fade-up" className="eco_list_item">
             <h3>Start with Our Company First</h3>
             <p>
-              Sed ut perspiciatis unde omnis iste natus error sit voluptat
-              accusantium doloremque laudantium. Sed ut perspiciatis.
+              Our company is committed to providing customers with the freshest, highest quality organic foods available.
             </p>
           </div>
 
-          <div className="eco_list_item">
+          <div data-aos="fade-up" className="eco_list_item">
             <h3>Learn How to Grow Yourself</h3>
             <p>
-              Sed ut perspiciatis unde omnis iste natus error sit voluptat
-              accusantium doloremque laudantium. Sed ut perspiciatis.
+              If you're interested in learning about organic foods, we offer a variety of educational resources and classes to help you get started.
             </p>
           </div>
-          <div className="eco_list_item">
+          <div data-aos="fade-up" className="eco_list_item">
             <h3>Farming Strategies of Today</h3>
             <p>
-              Sed ut perspiciatis unde omnis iste natus error sit voluptat
-              accusantium doloremque laudantium. Sed ut perspiciatis.
+              We believe that everyone deserves access to healthy, nutritious organic foods, and we work hard to make our products affordable and accessible to all
             </p>
           </div>
         </div>
       </section>
 
-      <section className="bg_gray">
-        <div className="home_fon">
+      <section className="bg_gray full-container">
+        <div data-aos="fade-up" className="home_fon">
           <div className="fon">
-            <img src="/juice.jpg" />
+            <img src="static/juice.jpg" />
             <Link to="/service-single">
-              <a className="fon_btn"> Organic Juice </a>
+              <a href="#" className="fon_btn">Organic Juice</a>
             </Link>
           </div>
 
           <div className="fon">
-            <img src="/yarpaq-food.jpg" />
+            <img src="static/yarpaq-food.jpg" />
             <Link to="/service-single">
-              <a className="fon_btn">
-                <p>Organic Food</p>
+              <a href="#" className="fon_btn">
+                Organic Food
               </a>
             </Link>
           </div>
 
           <div className="fon">
-            <img src="/cookies.jpg" />
+            <img src="static/cookies.jpg" />
             <Link to="/service-single">
-              <a className="fon_btn">
-                <p>Nuts Cookis</p>
+              <a href="#" className="fon_btn">
+                Nuts Cookies
               </a>
             </Link>
           </div>
@@ -318,7 +327,7 @@ function Home() {
       <section className="home_blog container">
         <div className="home_blog_title_main">
           <div className="home_blog_title">
-            <div className="blog_title_button">
+            <div data-aos="fade-up" className="blog_title_button">
               <div className="home_title">
                 <h5>News</h5>
                 <h3>Discover The Recent Content About Organic Products</h3>
@@ -329,71 +338,34 @@ function Home() {
                   <i className="fa-solid fa-circle-arrow-right"></i>
                 </button>
               </Link>
-            </div>
-          </div>
-          <div className="home_blog_main">
-            <div className="blog_item">
-              <div className="blog_item_image">
-                <a href="#">
-                  <img src="/home_blog_image1.png" />
-                </a>
-                <div className="blog_item_date">
-                  <h6>14 Feb</h6>
-                </div>
-              </div>
-              <div className="blog_item_content">
-                <div className="blog_author">
-                  <img src="/blog_author.png" />
-                  <a href="#">Kristina Castle</a>
-                </div>
-                <div className="blog_title_area">
-                  <a className="blog_title_link" href="#">
-                    The Benefits of Vitamin D & How to Get It
-                  </a>
-                  <p>
-                    Simply dummy text of the printing and typesetting industry.
-                    Lorem Ipsum
-                  </p>
-                </div>
-                <Link to="/blog/blog_single/1">
-                  <button className="yellow_btn">
-                    <p>Read More</p>
-                    <i className="fa-solid fa-circle-arrow-right"></i>
-                  </button>
-                </Link>
-              </div>
-            </div>
 
-            <div className="blog_item">
-              <div className="blog_item_image">
-                <a href="#">
-                  <img src="/home_blog_image2.png" />
-                </a>
-                <div className="blog_item_date">
-                  <h6>14 Feb</h6>
+
+
+            </div>
+            <div className="container blog_products">
+              {blogs.slice(0, 2).map((a) => (
+
+                <div key={a.id} className="blog_product position">
+                  <img src={a.image}></img>
+                  <div className="blog_prd_absolute_date">
+                    <h2 className="h3">{a.created_at_display}</h2>
+                  </div>
+                  <div className="blog_prd_absolute">
+                    <div className="user"><h4 className="user"><i className="fa-solid fa-user"></i>By {a.writer}</h4></div>
+                    <h3 className="name">{a.blog_name}</h3>
+                    <p className="p">{a.abstract}</p>
+                    <Link to={`/blog/blog_single/${a.id}`}>
+                      <h3 className="readmore">Read More
+                        <div className="arrow">
+                          <i className="fa-solid fa-arrow-right"></i>
+                        </div>
+                      </h3>
+                    </Link>
+                  </div>
                 </div>
-              </div>
-              <div className="blog_item_content">
-                <div className="blog_author">
-                  <img src="/blog_author.png" />
-                  <a href="#">By Rachi Card</a>
-                </div>
-                <div className="blog_title_area">
-                  <a className="blog_title_link" href="#">
-                    Our Favourite Summertime Tommeto
-                  </a>
-                  <p>
-                    Simply dummy text of the printing and typesetting industry.
-                    Lorem Ipsum
-                  </p>
-                </div>
-                <Link to="/blog/blog_single/2">
-                  <button className="yellow_btn">
-                    <p>Read More</p>
-                    <i className="fa-solid fa-circle-arrow-right"></i>
-                  </button>
-                </Link>
-              </div>
+              ))}
+
+
             </div>
           </div>
         </div>

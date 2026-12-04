@@ -2,15 +2,17 @@ import React from "react";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Product from "../components/Product";
+import Rating from "../components/Rating"
 import { connect } from "react-redux";
-function Shop_single({ basket, dispatch }) {
+function Shop_single({ basket, dispatch , favorite }) {
   const [products, setProducts] = useState([]);
   const [selectedOption, setSelectedOption] = useState(1);
   const [count, setCount] = useState(1);
+  const [isFavorite, setIsFavorite] = useState(false);
 
   const { id } = useParams();
   useEffect(() => {
-    fetch(`http://localhost:1313/products`)
+    fetch(`http://127.0.0.1:8000/shop-product/list/`)
       .then((a) => a.json())
       .then((a) => setProducts(a));
   }, []);
@@ -26,6 +28,7 @@ function Shop_single({ basket, dispatch }) {
         type: "SET_BASKET",
         payload: [...basket],
       });
+      setIsFavorite(true);
       return;
     }
     dispatch({
@@ -36,31 +39,73 @@ function Shop_single({ basket, dispatch }) {
       "basket",
       JSON.stringify([...basket, { id: id, count: count }])
     );
-  };
-  const countSet = () => {
+    setIsFavorite(true);
     setCount(1);
   };
+
+  const addToFavoriteBasket = (id, e) => {
+    e.preventDefault();
+    // console.log("id"+id)
+    let check = favorite.find((a) => a.id === id);
+    if (check) {
+      check.count = count;
+      const updatedFavorites = [...favorite];
+      if (isFavorite) {
+        updatedFavorites.splice(updatedFavorites.indexOf(check), 1);
+      }
+
+
+
+      dispatch({
+        type: "SET_FAVORITE",
+        payload: updatedFavorites,
+      });
+      setIsFavorite(!isFavorite);
+      return;
+    }
+    dispatch({
+      type: "SET_FAVORITE",
+      payload: [...favorite, { id: id, count: count }],
+    });
+    localStorage.setItem(
+      "favorite",
+      JSON.stringify([...favorite, { id: id, count: count }])
+    );
+    setIsFavorite(true);
+    setCount(1);
+  };
+
   return products.length ? (
     <>
-      <section className="shop_single_banner">
+      <section className="shop_single_banner full-container">
         <h1 className="shop_single_title">Shop</h1>
       </section>
 
-      <section className="single_shop_main container">
-        <div className="single_shop_products">
+      <section className="single_shop_main ">
+        <div className="container">
+        <div data-aos="fade-up" className="single_shop_products">
           <div className="single_product">
-            <div className="shop_single_product_tag">
+            <div className="shop_single_product_tag_favorite">
+              <div className="shop_single_product_tag">
               <p>{product.category}</p>
             </div>
+            <div
+            onClick={(e) => addToFavoriteBasket(product.id, e)}
+            className={`shop_product_favorite ${isFavorite ? 'active' : ''}`}
+          >
+            <i className="fa fa-solid  fa-heart"></i>
+          </div>
+            </div>
+            
             <a className="shop_single_product_images">
-              <img src={product.images} />
+              <img src={product.image} />
             </a>
           </div>
           <div className="single_product_content">
             <a className="shop_single_product_name">{product.name}</a>
             <div className="shop_single_product_pricing_rating">
               <div className="shop_single_product_rating">
-                <img src="/stars.svg" />
+              <Rating value={product.rating} />
               </div>
               <div className="shop_single_product_pricing">
                 <div className="shop_single_old_price">${product.oldprice}</div>
@@ -68,9 +113,7 @@ function Shop_single({ basket, dispatch }) {
               </div>
             </div>
             <p className="single_product_content_text">
-              Simply dummy text of the printing and typesetting industry. Lorem
-              had ceased to been the industry's standard dummy text ever since
-              the 1500s, when an unknown printer took a galley.
+              {product.text}
             </p>
 
             <form className="commerce_quantity_card">
@@ -99,7 +142,7 @@ function Shop_single({ basket, dispatch }) {
           </div>
         </div>
 
-        <div className="product_information">
+        <div data-aos="fade-up" className="product_information">
           <div className="product_des_info">
             {/* <input
               type="radio"
@@ -132,27 +175,19 @@ function Shop_single({ basket, dispatch }) {
           </div>
           {selectedOption === 1 ? (
             <p className="product_description_text">
-              Welcome to the world of natural and organic. Here you can discover
-              the bounty of nature. We have grown on the principles of health,
-              ecology, and care. We aim to give our customers a healthy
-              chemical-free meal for perfect nutrition. It offers about 8–10%
-              carbs. Simple sugars — such as glucose and fructose — make up 70%
-              and 80% of the carbs in raw.
+            {product.description_text}
             </p>
           ) : (
             <p className="additional_info_text">
-              It contains a high concentration of nitrates, which have a blood
-              pressure-lowering effect. This may lead to a reduced risk of heart
-              attacks, heart failure, and stroke also rich in Vitamin C which
-              helps in clearing blemishes and evens out your skin tone while
-              giving it a natural glow lowering blood pressure and increasing
-              exercise performance.
+              {product.additional_text}
             </p>
           )}
         </div>
+        </div>
       </section>
 
-      <section className="related_products_main container">
+      <section data-aos="fade-up" className="related_products_main ">
+        <div className="container">
         <h1 className="shop_single_title">Related Products</h1>
         <div className="related_products">
           {products
@@ -161,6 +196,7 @@ function Shop_single({ basket, dispatch }) {
             .map((a) => (
               <Product data={a} key={a.id} onClick={() => countSet()} />
             ))}
+        </div>
         </div>
       </section>
     </>

@@ -1,9 +1,11 @@
- function Footer() {
+import React from 'react';
+
+function Footer() {
   return (
     <>
           <section className="footer_first">
             <div className="container position">
-                  <img src="/Backgroundd.png"></img>
+                  <img src="/static/Backgroundd.png"></img>
                   <div className ="footer_first_info footer_first_info_display">
                       <div>
                           <h1 className="footer_subscribe">Subscribe to our Newsletter</h1>
@@ -16,14 +18,14 @@
             </div> 
           </section>
 
-          <section className="footer_second">
+          <section className="footer_second full-container">
               <div className="mains_footer_second">
                   <div className="main_footer_second footer_contact">
                       <h2>Contact Us</h2>
                       <ul className="footer_contact_ul">
                           <li>
                               <h3>Email</h3>
-                              <a href="mailto:needhelp@Organia.com">needhelp@Organia.com</a>
+                              <a href="mailto:organickfood@gmail.com">organickfood@gmail.com</a>
                           </li>
                           <li>
                               <h3>Phone</h3>
@@ -37,19 +39,18 @@
                   </div>
                   <div className="main_footer_second footer_organic">
                       <div className='main_organic_footer'>
-                          <img src="/organick.png"></img>
+                          <img src="/static/organick.png"></img>
                       </div>
-                      <p className="p">Simply dummy text of the printing and typesetting industry.
-                          Lorem Ipsum simply dummy text of the printing</p>
+                      <p className="p">We are a popular and farming company aspiring to be a leader in the Organic food industry.</p>
                       <div className="footer_organic_img">
                           <div className="footer_img_circle">
-                            <a href="https://www.instagram.com/"><img src="/Insta.png"></img></a></div>
+                            <a href="https://www.instagram.com/"><img  src="/static/Insta.png"></img></a></div>
                           <div className="footer_img_circle">
-                            <a href="https://www.facebook.com/"><img src="/facebook.png"></img></a></div>
+                            <a href="https://www.facebook.com/"><img src="/static/facebook.png"></img></a></div>
                           <div className="footer_img_circle">
-                              <a href="https://twitter.com/"><img src="/twitter.png"></img></a></div>
+                              <a href="https://twitter.com/"><img src="/static/twitter.png"></img></a></div>
                           <div className="footer_img_circle">
-                              <a href="https://www.pinterest.com/"><img src="/Pintrest.png"/></a>
+                              <a href="https://www.pinterest.com/"><img src="/static/Pintrest.png"/></a>
                             </div>
                       </div>
                   </div>
