@@ -1,4 +1,3 @@
-import React from "react";
 
 function Rating({ value }) {
   let val = value;

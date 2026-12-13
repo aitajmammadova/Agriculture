@@ -1,22 +1,21 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { connect } from "react-redux";
+
 function ModalProducts({
   modalShown,
   setModalShown,
-  number,
   dispatch,
   products,
   basket,
+  user,
+  onSignIn,
 }) {
-  console.log(number);
-  console.log(basket);
- 
+
   const total = basket.reduce((acc, item) => {
     let product = products.find((a) => a.id === item.id);
     return acc + product?.newprice * item?.count;
   }, 0);
-  console.log(total);
+
 
   const removeProduct = (id) => {
     dispatch({
@@ -24,6 +23,22 @@ function ModalProducts({
       payload: [...basket.filter((a) => a.id !== id)],
     });
   };
+
+  const updateQuantity = (id, amount) => {
+    dispatch({
+      type: "SET_BASKET",
+      payload: basket
+        .map((item) =>
+          item.id === id
+            ? { ...item, count: item.count + amount }
+            : item
+        )
+        .filter((item) => item.count > 0),
+    });
+  };
+
+ 
+
   return (
     <div id="myModal" className="modal">
       <div className="modal_inner">
@@ -49,12 +64,32 @@ function ModalProducts({
                       <div className="modal_product_about">
                         <h6 className="modal_product_name">{p?.name}</h6>
                         <h5 className="modal_product_price">
-                          ${p?.newprice.toFixed(2)}
+                          ${((p?.newprice ?? 0) * a.count).toFixed(2)}
                         </h5>
                       </div>
                     </div>
 
-                    <div className="modal_product_count">x {a.count}</div>
+                    <div className="modal_product_count">
+                      <button
+                        type="button"
+                        className="quantity-btn"
+                        onClick={() => updateQuantity(a.id, -1)}
+                        aria-label="Decrease quantity"
+                      >
+                        −
+                      </button>
+
+                      <span>{a.count}</span>
+
+                      <button
+                        type="button"
+                        className="quantity-btn"
+                        onClick={() => updateQuantity(a.id, 1)}
+                        aria-label="Increase quantity"
+                      >
+                        +
+                      </button>
+                    </div>
                   </div>
 
                   <div
@@ -83,20 +118,39 @@ function ModalProducts({
         <div className="modal_total_payment">
           <div className="modal_total">
             <div className="modal_total_text">Total</div>
-            <div className="modal_total_price">${total.toFixed(2)} </div>
-          </div>
-          {basket.length?(
-          <Link to="/delivery">
-          <div onClick={() => setModalShown(!modalShown)} className="modal_payment">
-            <div className=" blue_btn">
-              <p>Make your Payment</p>
-              <i className="fa-solid fa-circle-arrow-right"></i>
+            <div className="modal_total_price">
+              ${total.toFixed(2)}
             </div>
           </div>
-          </Link>
-          ):(<></>)}
-         
-          
+
+          {basket.length > 0 && (
+            user?.email ? (
+              <Link to="/delivery">
+                <div
+                  onClick={() => setModalShown(false)}
+                  className="modal_payment"
+                >
+                  <div className="blue_btn">
+                    <p>Make your Payment</p>
+                    <i className="fa-solid fa-circle-arrow-right"></i>
+                  </div>
+                </div>
+              </Link>
+            ) : (
+              <div className="cart-auth-required">
+                <p>Please sign in to complete your purchase.</p>
+
+                <button
+                  type="button"
+                  className="cart-sign-in-btn"
+                  onClick={onSignIn}
+                >
+                  Sign In Now
+                  <i className="fa-solid fa-circle-arrow-right"></i>
+                </button>
+              </div>
+            )
+          )}
         </div>
       </div>
     </div>

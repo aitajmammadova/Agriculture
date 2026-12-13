@@ -96,7 +96,7 @@ Run database migrations and start the server:
 
 ```bash
 python manage.py migrate
-python manage.py runserver 1313
+python manage.py runserver 8000
 ```
 
 ### Frontend Setup
@@ -111,7 +111,7 @@ npm run dev
 ## Local Development
 
 - Frontend: http://localhost:5173
-- Backend: http://localhost:1313
+- Backend: http://localhost:8000
 
 ## Project Status
 

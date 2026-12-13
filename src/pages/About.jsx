@@ -1,19 +1,19 @@
 import { Link } from "react-router-dom"
-import { EffectFade } from "swiper";
-import React, { useRef, useState ,useEffect} from "react";
-// Import Swiper React components
+import { useState ,useEffect} from "react";
+
 import { Swiper, SwiperSlide } from "swiper/react";
-// Import Swiper styles
+
 import "swiper/css";
 import "swiper/css/free-mode";
 import "swiper/css/pagination";
+import { API_URL } from "../config/api";
 
 import { FreeMode, Pagination } from "swiper";
 
 function About() {
     const [data, setData] = useState([])
     useEffect(() => {
-        fetch(`http://127.0.0.1:8000/team/list/`)
+        fetch(`${API_URL}/team/list/`)
             .then((a) => a.json())
             .then((a) => setData(a))
     }, [])
@@ -127,8 +127,8 @@ function About() {
                             className="mySwiper"
                         >
                             {data.map((a)=>(
-                            <SwiperSlide>
-                                <div className="about_expert">
+                            <SwiperSlide key={a.id}>
+                                <div className="about_expert" key={a.id}>
                                     <div className="about_expert_img">
                                         <img src={a.image}></img>
                                     </div>

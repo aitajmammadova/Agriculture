@@ -13,7 +13,6 @@ https://docs.djangoproject.com/en/4.2/ref/settings/
 from datetime import timedelta
 import os
 from pathlib import Path
-import os
 from dotenv import load_dotenv
 
 load_dotenv()
@@ -153,7 +152,6 @@ CORS_ALLOWED_ORIGINS = [
 ]
 
 CSRF_TRUSTED_ORIGINS = [
-    "*",
     "http://localhost:5173",
 ]
 
@@ -216,22 +214,29 @@ REST_FRAMEWORK = {
 }
 
 
-# EMAIL_PORT=465
-# EMAIL_USE_TSL= False
-# EMAIL_USE_SSL= False
-
-# CSRF_COOKIE_SECURE = False
-# CSRF_COOKIE_NAME = 'csrftoken'
-# CSRF_COOKIE_HTTPONLY = False  # Should be False to allow JavaScript access
-# DEFAULT_FROM_EMAIL = 'gaxaki8020@weishu8.com'
-
-
 # the email settings
 
-EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
-EMAIL_HOST = 'smtp.gmail.com'
-EMAIL_PORT = 587
-EMAIL_USE_TLS = True
-DEFAULT_FROM_EMAIL = "MY APP!"
-EMAIL_HOST_USER = "a.mammadzadeh01@gmail.com"
-EMAIL_HOST_PASSWORD = "uqhgevblhbimrhvw"
+# Email settings
+
+EMAIL_BACKEND = os.getenv(
+    "EMAIL_BACKEND",
+    "django.core.mail.backends.console.EmailBackend"
+)
+EMAIL_HOST = "smtp.gmail.com"
+EMAIL_PORT = 465
+EMAIL_USE_TLS = False
+EMAIL_USE_SSL = True
+EMAIL_TIMEOUT = 30
+
+EMAIL_HOST_USER = os.getenv("EMAIL_HOST_USER")
+EMAIL_HOST_PASSWORD = os.getenv("EMAIL_HOST_PASSWORD")
+
+DEFAULT_FROM_EMAIL = f"Organick <{EMAIL_HOST_USER}>"
+
+FRONTEND_URL = os.getenv(
+    "FRONTEND_URL",
+    "http://localhost:5173"
+)
+
+PASSWORD_RESET_TIMEOUT = 3600
+

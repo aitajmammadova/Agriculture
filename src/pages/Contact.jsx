@@ -1,4 +1,4 @@
-import React, { useReducer, useEffect, useState } from "react";
+import { useState } from "react";
 import Modal from "react-modal";
 
 function Contact() {

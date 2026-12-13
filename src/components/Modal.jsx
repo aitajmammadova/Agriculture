@@ -1,19 +1,12 @@
-import React from "react";
 import { Link } from "react-router-dom";
 import { connect } from "react-redux";
-function Modal({ modalShown, setModalShown, number, dispatch, products, basket }) {
-    console.log(number)
-    console.log(basket)
-    // let total = 0
-    // basket.map(a => {
-    //   total += +a.count * +products.find(b => b.id === a.id).price
-    // })
-    // console.log("total : "+total)
+function Modal({ modalShown, setModalShown, dispatch, products, basket }) {
+
     const total = basket.reduce((acc, item) => {
         let product = products.find((a) => a.id === item.id);
         return acc + (product.newprice * item.count);
     }, 0);
-    console.log(total)
+
 
     const removeProduct = (id) => {
         dispatch({

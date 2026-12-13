@@ -1,14 +1,46 @@
 import { Link } from "react-router-dom"
-import React from 'react';
 import { useState, useEffect } from "react"
+import { API_URL } from "../config/api";
  
 function Blog() {
-    const [data, setData] = useState([])
+    const [data, setData] = useState([]);
+    const [loading, setLoading] = useState(true);
+    const [error, setError] = useState(null);
+
     useEffect(() => {
-        fetch("http://127.0.0.1:8000/blogs/list/")
-            .then((a) => a.json())
-            .then((a) => setData(a))
-    }, [])
+        const fetchBlogs = async () => {
+            try {
+                const response = await fetch(
+                    `${API_URL}/blogs/list/`
+                );
+
+                if (!response.ok) {
+                    throw new Error("Failed to fetch blogs");
+                }
+
+                const result = await response.json();
+
+                console.log("Blogs:", result);
+                console.log("Image URL:", result[0]?.image);
+
+                setData(result);
+            } catch (err) {
+                setError(err.message);
+            } finally {
+                setLoading(false);
+            }
+        };
+
+        fetchBlogs();
+    }, []);
+
+    if (loading) {
+        return <p>Loading blogs...</p>;
+    }
+
+    if (error) {
+        return <p>{error}</p>;
+    }
   
     return (
         <>
@@ -20,7 +52,7 @@ function Blog() {
                     {data.map((a) => (
 
                         <div key={a.id} className="blog_product position">
-                        <img src= {a.image}></img>
+                            <img src={a.image} alt={a.blog_name}></img>
                         <div className="blog_prd_absolute_date">
                             <h2 className="h3">{a.created_at_display}</h2>
                         </div>

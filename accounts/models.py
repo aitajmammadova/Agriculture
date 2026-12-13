@@ -28,6 +28,48 @@ class MyUserManager(BaseUserManager):
 class MyUser(AbstractBaseUser, PermissionsMixin):
     email = models.EmailField(unique=True, max_length=120)
     name = models.CharField(max_length=40, blank=True, null=True)
+    surname = models.CharField(max_length=40, blank=True, null=True)
+    image = models.ImageField(upload_to='media/', blank=True, null=True)
+
+    # Contact information
+    phone = models.CharField(max_length=20, blank=True, default="")
+
+    # Shipping address
+    address = models.CharField(max_length=255, blank=True, default="")
+    apartment = models.CharField(max_length=50, blank=True, default="")
+    city = models.CharField(max_length=100, blank=True, default="")
+    state = models.CharField(max_length=50, blank=True, default="")
+    zip_code = models.CharField(max_length=20, blank=True, default="")
+    country = models.CharField(
+        max_length=100,
+        blank=True,
+        default="United States"
+    )
+
+    timestamp = models.DateTimeField(auto_now_add=True)
+    is_active = models.BooleanField(default=True)
+    is_staff = models.BooleanField(default=False)
+    is_superuser = models.BooleanField(default=False)
+
+    objects = MyUserManager()
+
+    USERNAME_FIELD = "email"
+
+    class Meta:
+        ordering = ["-timestamp"]
+        verbose_name = "MyUser"
+        verbose_name_plural = "MyUser"
+
+    def __str__(self):
+        return self.email
+
+    def has_perm(self, perm, obj=None):
+        return self.is_superuser
+
+    def has_module_perms(self, app_label):
+        return True
+    email = models.EmailField(unique=True, max_length=120)
+    name = models.CharField(max_length=40, blank=True, null=True)
     surname=models.CharField(max_length=40, blank=True, null=True)
     image=models.ImageField(upload_to='media/',blank=True,null=True)
     timestamp = models.DateTimeField(auto_now_add=True)

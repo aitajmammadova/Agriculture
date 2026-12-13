@@ -1,18 +1,25 @@
-import React from "react";
 import { useState, useEffect } from "react";
-import { NavLink, useLocation } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
+import {
+  NavLink,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import ModalProducts from "../components/ModalProducts";
 import FavoriteModal from "../components/FavoriteModal";
 import { connect } from "react-redux";
-// import user from "../images/user.gif";
 import LoginModal from "./LoginModal";
 import RegistrationModal from "./RegistrationModal";
-import SecondresgistrationModal from "./SecondresgistrationModal";
+import { getProducts } from "../services/productService";
+import {
+  getCurrentUser,
+  clearAuthTokens,
+} from "../services/authService";
 import UserModal from "./UserModal";
+import ForgotPasswordModal from "./ForgotPasswordModal";
+
 
 function Header({ basket, user,dispatch }) {
-  const [menuShown, setMenuShown] = useState(false);
+
   const [modalShown, setModalShown] = useState(false);
   const [favoriteModalShown, setFavoriteModalShown] = useState(false);
   const [showSearch, setShowSearch] = useState(false);
@@ -20,24 +27,13 @@ function Header({ basket, user,dispatch }) {
   const [lookUser, setLookUser] = useState(false);
   const [regst, setRegst] = useState(false);
   const [data, setData] = useState([]);
-  const [item, setItem] = useState("");
   const [filter, setFilter] = useState("");
   const [searchValue, setSearchValue] = useState("");
-  const [dataFormInput, setDataFormInput] = useState({
-    name: "",
-    username: "",
-    password: "",
-    mail: "",
-  });
-  const [dataForm, setDataForm] = useState([]);
+  const [isForgotPassword, setIsForgotPassword] = useState(false);
+  const [returnToCart, setReturnToCart] = useState(false);
+  
 
-  const [dataFormInputVendor, setDataFormInputVendor] = useState({
-    name: "",
-    username: "",
-    password: "",
-    mail: "",
-  });
-  const [dataFormVendor, setDataFormVendor] = useState([]);
+ 
 
   const { pathname } = useLocation();
 
@@ -46,15 +42,13 @@ function Header({ basket, user,dispatch }) {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const response1 = await fetch(
-          "http://127.0.0.1:8000/shop-product/list/"
-        );
-        const data = await response1.json();
+        const data = await getProducts();
         setData(data);
       } catch (error) {
         console.error("Error fetching data:", error);
       }
     };
+
     fetchData();
   }, []);
 
@@ -63,24 +57,44 @@ function Header({ basket, user,dispatch }) {
   );
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/api/accounts/me/", {
-      headers: { Authorization: `Bearer ${localStorage["accessToken"]}` },
-    })
-      .then((response) => response.json())
-      .then((data) => {
+    const token = localStorage.getItem("accessToken");
+
+    if (!token || token === "undefined" || token === "null") {
+      return;
+    }
+
+    const fetchUser = async () => {
+      try {
+        const data = await getCurrentUser(token);
+
+        if (data === null) {
+          clearAuthTokens();
+
+          dispatch({
+            type: "SET_USER",
+            payload: {},
+          });
+
+          return;
+        }
+
         dispatch({
           type: "SET_USER",
           payload: data,
         });
-      });
-  }, []);
-  const handleChange = (e) => {
-    setFilter(e);
-    setSearchValue(e);
-    let f = data.filter((a) =>
-      a.name.toLowerCase().includes(filter.toLowerCase())
-    );
+      } catch (error) {
+        console.error("Error fetching user:", error);
+      }
+    };
+
+    fetchUser();
+  }, [dispatch]);
+
+  const handleChange = (value) => {
+    setFilter(value);
+    setSearchValue(value);
   };
+
   const handleUser = () => {
     setLookUser(!lookUser);
   };
@@ -92,11 +106,17 @@ function Header({ basket, user,dispatch }) {
   const handleLogin = () => {
     setIsLogin(!isLogin);
   };
+  const handleCartSignIn = () => {
+    setReturnToCart(true);
+    setModalShown(false);
+    setIsLogin(true);
+  };
 
   const handleSignUpExit = () => {
     setRegst(false);
     setIsLogin(false);
   };
+
   const handleUserExit = () => {
     setLookUser(false);
   };
@@ -106,11 +126,33 @@ function Header({ basket, user,dispatch }) {
     setIsLogin(false);
   };
 
+  const handleForgotPassword = () => {
+    setIsLogin(false);
+    setRegst(false);
+    setIsForgotPassword(true);
+  };
+
+  const handleForgotPasswordExit = () => {
+    setIsForgotPassword(false);
+  };
+
+  const handleBackToLogin = () => {
+    setIsForgotPassword(false);
+    setIsLogin(true);
+  };
+
   useEffect(() => {
-    setMenuShown(false);
-    // setSearchValue("")
     setFilter("");
   }, [pathname]);
+
+  useEffect(() => {
+    if (user?.email && returnToCart) {
+      setIsLogin(false);
+      setModalShown(true);
+      setReturnToCart(false);
+    }
+  }, [user?.email, returnToCart]);
+
   return (
     <>
       <header className="">
@@ -169,8 +211,7 @@ function Header({ basket, user,dispatch }) {
                 {showSearch && (
                   <ul className="scroll">
                     {f.map((item) => (
-                      <li onClick={(e) => setItem(e.target.textContent)}>
-                        {/* <Link to={`shop-single/${item.id}`}>{item.name}</Link> */}
+                      <li key={item.id}>
                         <div onClick={() => handleClick(item.id, item.name)}>
                           {item.name}
                         </div>
@@ -200,21 +241,12 @@ function Header({ basket, user,dispatch }) {
                 <i className="fa-brands fa-gratipay"></i>
                 </a>
               </div>
-              {user.email ? (
+              {user?.email ? (
                 <div className="meuser" onClick={handleUser}>
-                  {user.image?(
-                    <img
-                      onClick={handleUser}
-                      src={user.image}
-                    ></img>
-
-                  ):(
-                      <img
-                        onClick={handleUser}
-                        src="/static/default_logo_user.jpg"
-                      ></img>
-                  )}
-                   
+                  <img
+                    src={user.image || "/static/default_logo_user.jpg"}
+                    alt="User profile"
+                  />
                 </div>
               ) : (
                 <div className="login_icon" onClick={handleLogin}>
@@ -244,7 +276,11 @@ function Header({ basket, user,dispatch }) {
       )}
 
       {modalShown && (
-        <ModalProducts modalShown={modalShown} setModalShown={setModalShown} />
+        <ModalProducts
+          modalShown={modalShown}
+          setModalShown={setModalShown}
+          onSignIn={handleCartSignIn}
+        />
       )}
 
       {isLogin && (
@@ -253,9 +289,16 @@ function Header({ basket, user,dispatch }) {
           handleSignUp={handleSignUp}
           handleSignUpExit={handleSignUpExit}
           handleUser={handleUser}
+          handleForgotPassword={handleForgotPassword}
         />
       )}
-      {lookUser && user.email && (
+      {isForgotPassword && (
+        <ForgotPasswordModal
+          onClose={handleForgotPasswordExit}
+          onBackToLogin={handleBackToLogin}
+        />
+      )}
+      {lookUser && user?.email && (
         <UserModal
           handleUserExit={handleUserExit}
 
@@ -267,9 +310,6 @@ function Header({ basket, user,dispatch }) {
       {regst && (
         <RegistrationModal
           handleSignUpExit={handleSignUpExit}
-          setDataFormInput={setDataFormInput}
-          dataFormInput={dataFormInput}
-          setDataForm={setDataForm}
         />
       )}
   

@@ -1,5 +1,5 @@
 import { CiCircleRemove } from "react-icons/ci";
-import React from "react";
+import { registerUser } from "../services/authService";
  
 
 import { useState } from "react";
@@ -12,34 +12,36 @@ const RegistrationModal = ({
   const [passwordConfirm, setPasswordConfirm] = useState('')
   const [registrationSuccess, setRegistrationSuccess] = useState(false);
   const [image, setImage] = useState('/static/reg1.jpg')
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
  
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
- 
-    const registrationData = {
-      email: email,
-      password: password,
-      passwordConfirm: passwordConfirm,
-    };
-    fetch('http://127.0.0.1:8000/api/accounts/register/', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify(registrationData)
-    })
-      .then(response => response.json())
-      .then(data => {
-        
-        setRegistrationSuccess(true);
-        setImage('/static/check-email.jpg')
-      })
-      .catch(error => {
-       
-        console.error('Registration error:', error);
-        setRegistrationSuccess(false)
+    setError("");
+
+    if (password !== passwordConfirm) {
+      setError("Passwords do not match.");
+      return;
+    }
+
+    try {
+      setLoading(true);
+
+      await registerUser({
+        email,
+        password,
+        passwordConfirm,
       });
-  }
+
+      setRegistrationSuccess(true);
+      setImage("/static/check-email.jpg");
+    } catch (err) {
+      setError(err.message);
+      setRegistrationSuccess(false);
+    } finally {
+      setLoading(false);
+    }
+  };
 
 
   return (
@@ -68,12 +70,16 @@ const RegistrationModal = ({
               <div className="registr_email">
                 <label htmlFor="email">Enter your email</label>
                 <input
-                  onChange={(e) => setEmail(e.target.value)}
+                    onChange={(e) => {
+                      setEmail(e.target.value);
+                      setError("");
+                    }}
                   id="email"
                   name="email"
                   value={email}
                   type="email"
                   placeholder="Enter your email..."
+                  required
                 />
               </div>
 
@@ -86,6 +92,7 @@ const RegistrationModal = ({
                   value={password}
                   type="password"
                   placeholder="Create your password..."
+                  required
                 />
               </div>
 
@@ -98,12 +105,17 @@ const RegistrationModal = ({
                   value={passwordConfirm}
                   type="password"
                   placeholder="Confirm Password"
+                  required
                 />
               </div>
 
-              <div className="login-button">
-                <button type='submit'>Sign Up</button>
-              </div>
+                {error && <p className="login-error">{error}</p>}
+
+                <div className="login-button">
+                  <button type="submit" disabled={loading}>
+                    {loading ? "Signing up..." : "Sign Up"}
+                  </button>
+                </div>
             </div>
           </form>
         )}
@@ -114,7 +126,7 @@ const RegistrationModal = ({
           <CiCircleRemove />
         </div>
       </div>
-      {/* Rest of the component */}
+ 
     </div>
   );
 

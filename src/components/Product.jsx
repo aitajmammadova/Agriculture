@@ -1,45 +1,28 @@
 import { connect } from "react-redux";
 import { Link } from "react-router-dom";
-import React from "react";
-import Rating from "../components/Rating"
-import { useEffect, useState } from "react";
+import Rating from "./Rating";
 
 function Product({ data, favorite, dispatch }) {
-  const [products, setProducts] = useState([]);
-  const [selectedOption, setSelectedOption] = useState(1);
-  const [count, setCount] = useState(1);
-  const [isFavorite, setIsFavorite] = useState(false);
+  const isFavorite = favorite.some((a) => a.id === data.id);
 
   const addToFavoriteBasket = (id, e) => {
     e.preventDefault();
-    // console.log("id"+id)
-    let check = favorite.find((a) => a.id === id);
-    if (check) {
-      check.count = count;
-      const updatedFavorites = [...favorite];
-      if (isFavorite) {
-        updatedFavorites.splice(updatedFavorites.indexOf(check), 1);
-      }
 
+    const exists = favorite.some((a) => a.id === id);
 
+    const updatedFavorites = exists
+      ? favorite.filter((a) => a.id !== id)
+      : [...favorite, { id, count: 1 }];
 
-      dispatch({
-        type: "SET_FAVORITE",
-        payload: updatedFavorites,
-      });
-      setIsFavorite(!isFavorite);
-      return;
-    }
     dispatch({
       type: "SET_FAVORITE",
-      payload: [...favorite, { id: id, count: count }],
+      payload: updatedFavorites,
     });
+
     localStorage.setItem(
       "favorite",
-      JSON.stringify([...favorite, { id: id, count: count }])
+      JSON.stringify(updatedFavorites)
     );
-    setIsFavorite(true);
-    setCount(1);
   };
 
   return (
@@ -49,25 +32,36 @@ function Product({ data, favorite, dispatch }) {
           <div className="shop_product_tag">
             <p>{data.category}</p>
           </div>
+
           <div
             onClick={(e) => addToFavoriteBasket(data.id, e)}
-            className={`shop_product_favorite ${isFavorite ? 'active' : ''}`}
+            className={`shop_product_favorite ${isFavorite ? "active" : ""
+              }`}
           >
-            <i className="fa fa-solid  fa-heart"></i>
+            <i className="fa fa-solid fa-heart"></i>
           </div>
         </div>
 
         <div className="shop_product_images">
-          <img src={data.image} />
+          <img src={data.image} alt={data.name} />
         </div>
 
         <div className="shop_product_content">
-          <div className="shop_product_name">{data.name}</div>
+          <div className="shop_product_name">
+            {data.name}
+          </div>
+
           <div className="shop_product_pricing_rating">
             <div className="shop_product_pricing">
-              <div className="old_price">${data.oldprice}</div>
-              <div className="new_price">${data.newprice}</div>
+              <div className="old_price">
+                ${data.oldprice}
+              </div>
+
+              <div className="new_price">
+                ${data.newprice}
+              </div>
             </div>
+
             <Rating value={data.rating} />
           </div>
         </div>
@@ -77,4 +71,5 @@ function Product({ data, favorite, dispatch }) {
 }
 
 const t = (a) => a;
+
 export default connect(t)(Product);

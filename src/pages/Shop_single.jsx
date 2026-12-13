@@ -1,81 +1,124 @@
-import React from "react";
 import { useParams } from "react-router-dom";
 import { useEffect, useState } from "react";
 import Product from "../components/Product";
-import Rating from "../components/Rating"
+import Rating from "../components/Rating";
 import { connect } from "react-redux";
-function Shop_single({ basket, dispatch , favorite }) {
+import { getProducts } from "../services/productService";
+import toast from "react-hot-toast";
+
+function Shop_single({ basket, dispatch, favorite }) {
   const [products, setProducts] = useState([]);
   const [selectedOption, setSelectedOption] = useState(1);
   const [count, setCount] = useState(1);
-  const [isFavorite, setIsFavorite] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
 
   const { id } = useParams();
+
   useEffect(() => {
-    fetch(`http://127.0.0.1:8000/shop-product/list/`)
-      .then((a) => a.json())
-      .then((a) => setProducts(a));
+    const fetchProducts = async () => {
+      try {
+        const data = await getProducts();
+        setProducts(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
   }, []);
-  // const inBasket = basket.find((t)=> t.id ===a.id);
-  const product = products.find((a) => a.id === +id);
+
+  useEffect(() => {
+    setCount(1);
+    setSelectedOption(1);
+  }, [id]);
+
+  const product = products.find((a) => a.id === Number(id));
+
+  const isFavorite = favorite.some(
+    (a) => a.id === Number(id)
+  );
+
   const addToBasket = (id, e) => {
     e.preventDefault();
-    // console.log("id"+id)
-    let check = basket.find((a) => a.id === id);
-    if (check) {
-      check.count = count;
-      dispatch({
-        type: "SET_BASKET",
-        payload: [...basket],
-      });
-      setIsFavorite(true);
+
+    const quantity = Number(count);
+
+    if (!Number.isInteger(quantity) || quantity < 1) {
+      toast.error("Please enter a valid quantity.");
       return;
     }
+
+    const exists = basket.some((a) => a.id === id);
+
+    const updatedBasket = exists
+      ? basket.map((a) =>
+        a.id === id
+          ? { ...a, count: a.count + quantity }
+          : a
+      )
+      : [...basket, { id, count: quantity }];
+
     dispatch({
       type: "SET_BASKET",
-      payload: [...basket, { id: id, count: count }],
+      payload: updatedBasket,
     });
+
     localStorage.setItem(
       "basket",
-      JSON.stringify([...basket, { id: id, count: count }])
+      JSON.stringify(updatedBasket)
     );
-    setIsFavorite(true);
+
+    toast.success(`${product.name} added to cart!`);
+
     setCount(1);
   };
 
   const addToFavoriteBasket = (id, e) => {
     e.preventDefault();
-    // console.log("id"+id)
-    let check = favorite.find((a) => a.id === id);
-    if (check) {
-      check.count = count;
-      const updatedFavorites = [...favorite];
-      if (isFavorite) {
-        updatedFavorites.splice(updatedFavorites.indexOf(check), 1);
-      }
 
+    const exists = favorite.some((a) => a.id === id);
 
+    const updatedFavorites = exists
+      ? favorite.filter((a) => a.id !== id)
+      : [...favorite, { id, count: 1 }];
 
-      dispatch({
-        type: "SET_FAVORITE",
-        payload: updatedFavorites,
-      });
-      setIsFavorite(!isFavorite);
-      return;
-    }
     dispatch({
       type: "SET_FAVORITE",
-      payload: [...favorite, { id: id, count: count }],
+      payload: updatedFavorites,
     });
+
     localStorage.setItem(
       "favorite",
-      JSON.stringify([...favorite, { id: id, count: count }])
+      JSON.stringify(updatedFavorites)
     );
-    setIsFavorite(true);
-    setCount(1);
+
+    if (exists) {
+      toast(`${product.name} removed from favorites!`, {
+        icon: "💔",
+      });
+    } else {
+      toast.success(`${product.name} added to favorites!`, {
+        icon: "❤️",
+      });
+    }
   };
 
-  return products.length ? (
+  if (loading) {
+    return <p className="shop_status">Loading product...</p>;
+  }
+
+  if (error) {
+    return <p className="shop_status shop_error">{error}</p>;
+  }
+
+  if (!product) {
+    return <p className="shop_status">Product not found.</p>;
+  }
+
+  return (
     <>
       <section className="shop_single_banner full-container">
         <h1 className="shop_single_title">Shop</h1>
@@ -121,13 +164,20 @@ function Shop_single({ basket, dispatch , favorite }) {
                 <label className="quantity_text" htmlFor="quantity">
                   Quantity:
                 </label>
-                <input
-                  type="number"
-                  id="quantity"
-                  min="1"
-                  value={count}
-                  onChange={(e) => setCount(e.target.value)}
-                />
+                  <input
+                    type="number"
+                    id="quantity"
+                    min={1}
+                    step={1}
+                    value={count}
+                    onChange={(e) => {
+                      const value = e.target.value;
+
+                      if (value === "" || Number(value) >= 1) {
+                        setCount(value);
+                      }
+                    }}
+                  />
               </div>
               <div className="shop_card">
                 <button
@@ -144,12 +194,7 @@ function Shop_single({ basket, dispatch , favorite }) {
 
         <div data-aos="fade-up" className="product_information">
           <div className="product_des_info">
-            {/* <input
-              type="radio"
-              classNameName="radioclassName radiopd"
-              id="pd"
-              name="single_product_additional"
-            /> */}
+          
             <div
               onClick={() => setSelectedOption(1)}
               className="product_description"
@@ -158,12 +203,7 @@ function Shop_single({ basket, dispatch , favorite }) {
             >
               Product Description
             </div>
-            {/* <input
-              type="radio"
-              classNameName="radioclassName radioai"
-              id="ai"
-              name="single_product_additional"
-            /> */}
+            
             <div
               onClick={() => setSelectedOption(2)}
               className="add_info"
@@ -194,13 +234,13 @@ function Shop_single({ basket, dispatch , favorite }) {
             .filter((a) => a.id !== product.id)
             .slice(0, 4)
             .map((a) => (
-              <Product data={a} key={a.id} onClick={() => countSet()} />
+              <Product data={a} key={a.id} />
             ))}
         </div>
         </div>
       </section>
     </>
-  ) : null;
+  );
 }
 const t = (a) => a;
 export default connect(t)(Shop_single);

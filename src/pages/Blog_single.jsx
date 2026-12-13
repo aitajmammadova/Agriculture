@@ -1,16 +1,16 @@
 import { useState, useEffect } from "react"
 import { useParams } from "react-router-dom"
-import React from "react"
+import { API_URL } from "../config/api";
+
 function Blog_single() {
     const {id}=useParams();
     const [data,setData]=useState([])
     useEffect(()=>{
-        fetch(`http://127.0.0.1:8000/blogs/detail/${id}`)
+        fetch(`${API_URL}/blogs/detail/${id}`)
         .then((a)=>a.json ())
         .then((a)=> setData(a))
     },[])
-    // const date=data.created_at.getDay()
-    console.log(data)
+ 
 
   return (
     <>
@@ -28,7 +28,7 @@ function Blog_single() {
                     </div>
                     <div className="blog_research">
                         <h2 className="h2">{data.header}</h2>
-                        {/* summary */}
+                      
                           <p className="p">{data.summary}</p>
                     </div>
                 </div>
@@ -39,9 +39,7 @@ function Blog_single() {
      <section className="blog_empty"></section>
     <section className="blog_single_second">
         <div className="blog_single_container">
-{/*             
-            <h2>{data.title}</h2>
-            <p className="p">{data.context}</p> */}
+
 
             <h2>{data.titlefirst}</h2>
             <p className="p">{data.contextfirst}</p>

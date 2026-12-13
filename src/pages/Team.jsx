@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react"
-import React from "react"
+import { API_URL } from "../config/api"
 function Team() {
     const [data, setData] = useState([])
     useEffect(() => {
-        fetch(`http://127.0.0.1:8000/team/list/`)
+        fetch(`${API_URL}/team/list/`)
             .then((a) => a.json())
             .then((a) => setData(a))
     }, [])
@@ -20,7 +20,7 @@ function Team() {
                     </div>
                     <div className="team_experts">
                         {data.map((a) => (
-                            <div className="team_expert">
+                            <div key={a.id} className="team_expert">
                                 <div className="team_expert_img">
                                     <img src={a.image}></img>
                                 </div>

@@ -1,18 +1,27 @@
-import React from "react";
-import { NavLink, Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import FavoriteModal from "./FavoriteModal";
 import { connect } from "react-redux";
-import { useState, useEffect } from "react";
+import { useState } from "react";
+import { clearAuthTokens } from "../services/authService";
+import toast from "react-hot-toast";
 
 const UserModal = ({ user, handleUserExit, dispatch }) => {
   const [favoriteModalShown, setFavoriteModalShown] = useState(false);
+  const navigate = useNavigate();
+
   const handleLogout = () => {
+    clearAuthTokens();
+
     dispatch({
       type: "SET_USER",
       payload: {},
     });
-    localStorage.removeItem("accessToken");
-    localStorage.removeItem("refreshToken");
+
+    handleUserExit();
+
+    navigate("/", { replace: true });
+
+    toast.success("You have been logged out successfully!");
   };
 
   return (
@@ -42,8 +51,14 @@ const UserModal = ({ user, handleUserExit, dispatch }) => {
           <li onClick={handleUserExit}>
             <Link to="/info">Your information</Link>
           </li>
-          <li onClick={handleUserExit}>
-            <Link onClick={FavoriteModal}>Your favorites</Link>
+          <li>
+            <button
+              type="button"
+              className="user-menu-btn"
+              onClick={() => setFavoriteModalShown(true)}
+            >
+              Your favorites
+            </button>
           </li>
           <li onClick={handleUserExit}>
             <Link to="/blog">Your blogs</Link>
@@ -62,9 +77,13 @@ const UserModal = ({ user, handleUserExit, dispatch }) => {
       </div>
       
 
-      <div className="logout-user" onClick={handleLogout}>
-        <button className="blue_btn">
-          <p>Log Out</p>
+      <div className="logout-user">
+        <button
+          type="button"
+          className="blue_btn"
+          onClick={handleLogout}
+        >
+          Log Out
         </button>
       </div>
       {favoriteModalShown && (

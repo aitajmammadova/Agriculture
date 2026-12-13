@@ -1,13 +1,27 @@
-import React, { useEffect, useState } from "react";
-
+import { useEffect, useState } from "react";
+import { getProducts } from "../services/productService";
 import Product from "../components/Product";
 import Pagination from "../components/Pagination";
 function Shop() {
   const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/shop-product/list/")
-      .then((a) => a.json())
-      .then((a) => setProducts(a));
+    const fetchProducts = async () => {
+      try {
+        setLoading(true);
+        setError(null);
+
+        const data = await getProducts();
+        setProducts(data);
+      } catch (err) {
+        setError(err.message);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchProducts();
   }, []);
 
   const [type, setType] = useState("");
@@ -19,38 +33,57 @@ function Shop() {
   const [page, setPage] = useState(1);
   const itemPerPage = 12;
 
-  // const [activePage, setActivePage] = useState(1);
-  // const productPerPage = 4;
-  // const totalPageCount = Math.ceil(products.length / productPerPage);
-  // if (activePage > totalPageCount) {
-  //   setActivePage(totalPageCount);
-  // }
-  // if (!activePage && totalPageCount > 0) {
-  //   setActivePage(1);
-  // }
-  // const start = (activePage - 1) * productPerPage;
-
-  // const end = start + productPerPage;
+  
 
   const handleType = (e) => {
     setType(e.target.value);
   };
 
-  useEffect(() => {
-    if (type === "EC") {
-      setProducts([...products].sort((a, b) => a.newprice - b.newprice));
-    } else if (type === "CE") {
-      setProducts([...products].sort((a, b) => b.newprice - a.newprice));
-    } else if (type === "AZ") {
-      setProducts([
-        ...products.sort((a, b) => a.name.charCodeAt() - b.name.charCodeAt()),
-      ]);
-    } else if (type === "ZA") {
-      setProducts([
-        ...products.sort((a, b) => b.name.charCodeAt() - a.name.charCodeAt()),
-      ]);
+  const sortedProducts = [...products].sort((a, b) => {
+    switch (type) {
+      case "CE":
+        return a.newprice - b.newprice;
+
+      case "EC":
+        return b.newprice - a.newprice;
+
+      case "AZ":
+        return a.name.localeCompare(b.name);
+
+      case "ZA":
+        return b.name.localeCompare(a.name);
+
+      default:
+        return 0;
     }
-  }, [type]);
+  });
+  const filteredProducts = sortedProducts.filter((product) => {
+    return (
+      (cat === "all" || product.category === cat) &&
+      (minValue === "" || product.newprice >= Number(minValue)) &&
+      (maxValue === "" || product.newprice <= Number(maxValue)) &&
+      (minCalories === "" || product.calories >= Number(minCalories)) &&
+      (maxCalories === "" || product.calories <= Number(maxCalories))
+    );
+  });
+
+  const paginatedProducts = filteredProducts.slice(
+    (page - 1) * itemPerPage,
+    page * itemPerPage
+  );
+  const resetFilters = () => {
+    setCat("all");
+    setType("");
+    setMinValue("");
+    setMaxValue("");
+    setMinCalories("");
+    setMaxCalories("");
+    setPage(1);
+  };
+  
+  useEffect(() => {
+    setPage(1);
+  }, [cat, type, minValue, maxValue, minCalories, maxCalories]);
 
   return (
     <section className="shop_bigsection_bg">
@@ -70,11 +103,12 @@ function Shop() {
           </div>
 
           <div className="filter_select">
-            <select onChange={handleType}>
-              <option value={"CE"}>Price (lowest)</option>
-              <option value={"EC"}>Price (highest)</option>
-              <option value={"AZ"}>Name (A-Z)</option>
-              <option value={"ZA"}>Name(Z-A)</option>
+            <select value={type} onChange={handleType}>
+              <option value="">Sort by</option>
+              <option value="CE">Price (lowest)</option>
+              <option value="EC">Price (highest)</option>
+              <option value="AZ">Name (A-Z)</option>
+              <option value="ZA">Name (Z-A)</option>
             </select>
           </div>
           <div className="filter_price_calories">
@@ -83,24 +117,32 @@ function Shop() {
 
               <input
                 type="number"
+                min={0}
                 className="price_slider"
                 id="min_price"
                 value={minValue}
-                onClick={(e) => (e.target.value = "")}
                 onChange={(e) => {
-                  setMinValue(+e.target.value);
+                  const value = e.target.value;
+
+                  if (value === "" || Number(value) >= 0) {
+                    setMinValue(value);
+                  }
                 }}
               />
 
               <label htmlFor="max_price">Max Price:</label>
               <input
                 type="number"
+                min={0}
                 className="price_slider"
                 id="max_price"
                 value={maxValue}
-                onClick={(e) => (e.target.value = "")}
                 onChange={(e) => {
-                  setMaxValue(+e.target.value);
+                  const value = e.target.value;
+
+                  if (value === "" || Number(value) >= 0) {
+                    setMaxValue(value);
+                  }
                 }}
               />
             </div>
@@ -132,50 +174,40 @@ function Shop() {
               />
             </div>
 
-            {/* <div className="calories_filter ">
-              <label htmlFor="calories">Calories:</label>
-
-              <input
-                type="number"
-                // min={filters.min}
-                // max={filters.max}
-                className="price_slider"
-                id="caloires"
-              />
-            </div> */}
+          
           </div>
+          <button
+            className="reset_filters_btn"
+            onClick={resetFilters}
+          >
+            Reset Filters
+          </button>
         </div>
+        {loading && (
+          <p className="shop_status">Loading products...</p>
+        )}
+
+        {error && (
+          <p className="shop_status shop_error">{error}</p>
+        )}
+
+        {!loading && !error && filteredProducts.length === 0 && (
+          <p className="shop_status">No products found.</p>
+        )}
         <div data-aos="fade-up" className="shop_products">
-          {cat === "all"
-            ? [...products]
-                .slice(
-                  itemPerPage * (page - 1),
-                  itemPerPage * (page - 1) + itemPerPage
-                )
-                .filter((a) => a.newprice >= minValue && a.newprice <= maxValue)
-                .filter(
-                  (a) => a.calories >= minCalories && a.calories <= maxCalories
-                )
-                .map((a) => <Product data={a} key={a.id} />)
-            : [...products]
-                .filter((a) => a.newprice >= minValue && a.newprice <= maxValue)
-                .filter(
-                  (a) => a.calories >= minCalories && a.calories <= maxCalories
-                )
-                .filter((a) => a.category === cat)
-                .map((a) => <Product data={a} key={a.id} />)}
+          {paginatedProducts.map((product) => (
+            <Product data={product} key={product.id} />
+          ))}
         </div>
 
         <div className="pag">
-          {cat === "all" ? (
+          {filteredProducts.length > itemPerPage && (
             <Pagination
               setPage={setPage}
               page={page}
-              itemCount={products.length}
+              itemCount={filteredProducts.length}
               itemPerPage={itemPerPage}
             />
-          ) : (
-            <div></div>
           )}
         </div>
       </section>

@@ -1,5 +1,5 @@
 import { useParams } from "react-router-dom"
-import React from "react"
+
 import {useEffect, useState} from "react"
 function Portfolio_single() {
     const {id}=useParams()

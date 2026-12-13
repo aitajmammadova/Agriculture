@@ -1,37 +1,73 @@
-import React from "react";
 import { useState } from "react";
 import { CiCircleRemove } from "react-icons/ci";
 import { connect } from "react-redux";
-import { Link } from "react-router-dom";
+import {
+  loginUser,
+  getCurrentUser,
+  clearAuthTokens,
+} from "../services/authService";
+import toast from "react-hot-toast";
 
 
-const LoginModal = ({ handleSignUp, handleSignUpExit, dispatch }) => {
-  const [email, setEmail] = useState("");
+const LoginModal = ({
+  handleSignUp,
+  handleSignUpExit,
+  handleForgotPassword,
+  dispatch
+}) => {
+
+
+  const [email, setEmail] = useState(
+    () => localStorage.getItem("rememberedEmail") || ""
+  );
+
+  const [rememberMe, setRememberMe] = useState(
+    () => !!localStorage.getItem("rememberedEmail")
+  );
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
+  const [loading, setLoading] = useState(false);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    fetch("http://127.0.0.1:8000/api/accounts/login/", {
-      method: "POST",
-      body: JSON.stringify({ email: email, password: password }),
-      headers: {
-        Accept: "Application/json",
-        "Content-Type": "Application/json",
-      },
-    })
-      .then((a) => a.json())
-      .then((a) => {
-        localStorage.setItem("accessToken", a.token.access);
-        localStorage.setItem("refreshToken", a.token.refresh);
-        dispatch({
-          type: "SET_USER",
-          payload: a,
-        });
+
+    try {
+      setLoading(true);
+      setError("");
+
+      const data = await loginUser(email, password);
+
+      if (rememberMe) {
+        localStorage.setItem("rememberedEmail", email);
+      } else {
+        localStorage.removeItem("rememberedEmail");
+      }
+
+      localStorage.setItem("accessToken", data.token.access);
+      localStorage.setItem("refreshToken", data.token.refresh);
+
+      const currentUser = await getCurrentUser(data.token.access);
+
+      if (!currentUser) {
+        throw new Error("Unable to load your profile.");
+      }
+
+      dispatch({
+        type: "SET_USER",
+        payload: currentUser,
       });
- 
- 
+      toast.success(`Welcome back, ${currentUser.name || "there"}!`);
+      
+      handleSignUpExit();
+
+    } catch (err) {
+      clearAuthTokens();
+      setError(err.message);
+    } finally {
+      setLoading(false);
+    }
   };
+
   return (
     <div className="login-wrapper">
       <div className="login-input">
@@ -72,17 +108,33 @@ const LoginModal = ({ handleSignUp, handleSignUpExit, dispatch }) => {
               />
             </div>
 
-            <div>
+            <div className="login-options">
               <div className="login-remember">
-                <input type="checkbox" name="Remember me" id="" />
-                <label htmlFor="">Remember me</label>
+                <input
+                  type="checkbox"
+                  name="remember"
+                  id="remember-me"
+                  checked={rememberMe}
+                  onChange={(e) => setRememberMe(e.target.checked)}
+                />
+                <label htmlFor="remember-me">Remember me</label>
               </div>
-            </div>
 
+              <button
+                type="button"
+                className="forgot-password-link"
+                onClick={handleForgotPassword}
+              >
+                Forgot password?
+              </button>
+            </div>
+            {error && <p className="login-error">{error}</p>}
             <div className="login-button">
- 
-              <button type="submit" >Sign In</button>
-           
+
+              <button type="submit" disabled={loading}>
+                {loading ? "Signing in..." : "Sign In"}
+              </button>
+
 
             </div>
           </div>
@@ -91,15 +143,21 @@ const LoginModal = ({ handleSignUp, handleSignUpExit, dispatch }) => {
           <p>Don't have an account?</p>
           <p className="blue-sign">Sign Up</p>
         </div>
-        
+
       </div>
       <div className="login-img">
-        <img src={"/static/login.jpg"} alt="" />
-        <div onClick={handleSignUpExit}>
-          <CiCircleRemove />
-        </div>
+        <img src="/static/login.jpg" alt="" />
       </div>
-      {error && <p>{error}</p>}
+
+      <button
+        type="button"
+        className="login-close-btn"
+        onClick={handleSignUpExit}
+        aria-label="Close login modal"
+      >
+        <CiCircleRemove />
+      </button>
+
     </div>
   );
 };

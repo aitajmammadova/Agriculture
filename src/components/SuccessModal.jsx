@@ -1,8 +1,8 @@
-import React from 'react'
+
 import "../Modal.css";
 
 import { Link } from "react-router-dom";
-import { connect } from "react-redux"
+
 
 function SuccessModal({
     successModalShown,
@@ -10,7 +10,7 @@ function SuccessModal({
 }) {
   return (
     <>
-{/* <!-- Modal HTML --> */}
+
 <div id="myModal" class="modal fade">
 	<div class="modal-dialog modal-confirm">
 		<div class="modal-content">
@@ -43,5 +43,5 @@ function SuccessModal({
   )
 }
 
-const t = (a) => a;
+
 export default (SuccessModal);

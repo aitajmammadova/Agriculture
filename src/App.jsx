@@ -1,10 +1,10 @@
-import React, { useState } from "react";
+import { getProducts } from "./services/productService";
 import { Routes, Route, useLocation } from "react-router-dom";
-
 import "./App.css";
 import "./Home.css";
 import "./Responsive.css";
 import Footer from "./components/Footer";
+import ResetPassword from "./pages/ResetPassword";
 import Home from "./pages/Home";
 import Headerr from "./components/Headerr";
 import Blog from "./pages/Blog";
@@ -26,31 +26,33 @@ import Recipe_single from "./pages/Recipe_single";
 import TrueActivation from "./pages/TrueActivation";
 import Info from "./pages/Info";
 import axios from "axios";
+import { Toaster } from "react-hot-toast";
 
  
 axios.defaults.xsrfCookieName = "csrftoken";
 axios.defaults.xsrfHeaderName = "X_CSRFToken";
 axios.defaults.withCredentials = true;
-const client = axios.create({
-  baseURL: "http://127.0.0.1:8000",
-});
+
 
 function App({ dispatch }) {
-  const [registrationToggle, setRegistrationToggle] = useState(false);
-  const [email, setEmail] = useState("");
-  const [username, setUsername] = useState("");
-  const [password, setPassword] = useState("");
+
 
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/shop-product/list/")
-      .then((a) => a.json())
-      .then((a) =>
+    const fetchProducts = async () => {
+      try {
+        const data = await getProducts();
+
         dispatch({
           type: "SET_PRODUCTS",
-          payload: a,
-        })
-      );
-  });
+          payload: data,
+        });
+      } catch (error) {
+        console.error("Failed to load products:", error);
+      }
+    };
+
+    fetchProducts();
+  }, [dispatch]);
 
   const { pathname } = useLocation();
   useEffect(() => {
@@ -60,6 +62,17 @@ function App({ dispatch }) {
 
   return (
     <>
+      <Toaster
+        position="top-right"
+        toastOptions={{
+          duration: 2000,
+          style: {
+            borderRadius: "10px",
+            background: "#274c5b",
+            color: "#fff",
+          },
+        }}
+      />
       <div className="App">
         
         <AnimatedCursor
@@ -69,6 +82,26 @@ function App({ dispatch }) {
           outerAlpha={0.2}
           innerScale={1}
           outerScale={3}
+          innerStyle={{
+            zIndex: 99999,
+            pointerEvents: "none",
+          }}
+          outerStyle={{
+            zIndex: 99998,
+            pointerEvents: "none",
+          }}
+          clickables={[
+            "a",
+            "button",
+            'input[type="text"]',
+            'input[type="email"]',
+            'input[type="password"]',
+            'input[type="checkbox"]',
+            "label",
+            "select",
+            "textarea",
+            ".link",
+          ]}
         />
       </div>
       {pathname !== "/not-found" && <Headerr />}
@@ -89,6 +122,10 @@ function App({ dispatch }) {
         <Route path="/access-activation" element={<TrueActivation />}></Route>
         <Route path="/blog/create" element={<BlogCreate />}></Route>
         <Route path="/info" element={<Info/>}></Route>
+        <Route
+          path="/reset-password/:uid/:token"
+          element={<ResetPassword />}
+        />
       </Routes>
       {pathname !== "/not-found" && <Footer />}
 

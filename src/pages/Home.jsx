@@ -1,27 +1,26 @@
 import { Link } from "react-router-dom";
-import React, { useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import Product from "../components/Product";
 import { Swiper, SwiperSlide } from "swiper/react";
 import "swiper/css/autoplay";
-import { Autoplay, EffectFade } from "swiper";
-// Import Swiper styles
+import { Autoplay} from "swiper";
+
 import "swiper/css";
 import "swiper/css/navigation";
-
-// import required modules
+import { API_URL } from "../config/api";
 import { Navigation } from "swiper";
 
-// import data from "../data.json";
+
 function Home() {
   const [products, setProducts] = useState([]);
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/shop-product/list/")
+    fetch(`${API_URL}/shop-product/list/`)
       .then((a) => a.json())
       .then((a) => setProducts(a));
   }, []);
   const [blogs, setBlogs] = useState([])
   useEffect(() => {
-    fetch("http://127.0.0.1:8000/blogs/list/")
+    fetch(`${API_URL}/blogs/list/`)
       .then((a) => a.json())
       .then((a) => setBlogs(a))
   }, [])

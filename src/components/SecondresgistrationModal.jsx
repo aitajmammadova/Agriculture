@@ -1,6 +1,5 @@
- 
 import { CiCircleRemove } from "react-icons/ci";
-import React from "react";
+
 
 const RegistrationModal = ({
   handleSignUpExit,

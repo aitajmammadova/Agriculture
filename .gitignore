@@ -46,3 +46,6 @@ bower_components/
 
 # Build
 dist/
+
+# User uploaded images
+media/media/

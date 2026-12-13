@@ -2460,3 +2460,43 @@ padding: 15px 20px;
     width: 100%;
   }
 }
+@media (max-width: 1024px) {
+  .login-wrapper {
+    width: calc(100% - 30px);
+    max-width: 450px;
+    max-height: 90vh;
+    max-height: 90dvh;
+    display: block;
+  }
+
+  .login-wrapper .login-img {
+    display: none;
+  }
+
+  .login-wrapper .login-input {
+    width: 100%;
+    padding: 35px 25px 25px;
+  }
+
+  .login-wrapper .login-input-head {
+    gap: 15px;
+  }
+
+  .login-wrapper .login-input-title {
+    gap: 15px;
+  }
+
+  .login-wrapper .login_p {
+    padding: 10px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-wrapper .login-input {
+    padding: 35px 20px 20px;
+  }
+
+  .login-wrapper .sign-up {
+    font-size: 14px;
+  }
+}
