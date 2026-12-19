@@ -213,8 +213,8 @@ SIMPLE_JWT = {
     'ALGORITHM': "HS256",
     'SIGNING_KEY': SECRET_KEY,
     'VERIFYING_KEY': None,
-    'AUTH_HEADERS_TYPES': ('JWT',),
-    'USER_ID_FIELDS': "id",
+    'AUTH_HEADER_TYPES': ('Bearer',),
+    'USER_ID_FIELD': "id",
     'USER_ID_CLAIM': "user_id",
     'AUTH_TOKEN_CLASSES': ('rest_framework_simplejwt.tokens.AccessToken',),
     'TOKEN_TYPE_CLAIM': "token_type",
@@ -259,6 +259,9 @@ if not DEBUG:
     SECURE_SSL_REDIRECT = True
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True
+
     SECURE_PROXY_SSL_HEADER = (
         "HTTP_X_FORWARDED_PROTO", "https"
     )
+
+    SECURE_HSTS_SECONDS = 3600

@@ -1,0 +1,1022 @@
+[
+{
+  "model": "team.team",
+  "pk": 1,
+  "fields": {
+    "name": "Giovani Bacardo",
+    "profession": "Farmer",
+    "image": "giovani_WgyW2B5.jpg",
+    "facebook": "https://www.facebook.com/zhall.ccreew",
+    "twitter": "https://twitter.com/GiovanniRosaX",
+    "instagram": "https://www.instagram.com/rahkigiovanni/?ysclid=ll7rufoj7f942154901"
+  }
+},
+{
+  "model": "team.team",
+  "pk": 2,
+  "fields": {
+    "name": "Marianne Loreno",
+    "profession": "Designer",
+    "image": "marianne_uHvLkFg.jpg",
+    "facebook": null,
+    "twitter": null,
+    "instagram": "https://www.instagram.com/rahkigiovanni/?ysclid=ll7rufoj7f942154901"
+  }
+},
+{
+  "model": "team.team",
+  "pk": 3,
+  "fields": {
+    "name": "Riga Pelore",
+    "profession": "Financiar",
+    "image": "riga_jwTZV24.jpg",
+    "facebook": "https://www.facebook.com/Anne.Urfriend",
+    "twitter": "https://twitter.com/GiovanniRosaX",
+    "instagram": null
+  }
+},
+{
+  "model": "team.team",
+  "pk": 4,
+  "fields": {
+    "name": "Keria Knightley",
+    "profession": "Farmer",
+    "image": "keira_j5K5loG.jpg",
+    "facebook": "https://www.facebook.com/Anne.Urfriend",
+    "twitter": null,
+    "instagram": "https://www.instagram.com/rahkigiovanni/?ysclid=ll7rufoj7f942154901"
+  }
+},
+{
+  "model": "team.team",
+  "pk": 5,
+  "fields": {
+    "name": "Scott Lawrence",
+    "profession": "Designer",
+    "image": "scott_qihciFy.jpg",
+    "facebook": null,
+    "twitter": "https://twitter.com/GiovanniRosaX",
+    "instagram": null
+  }
+},
+{
+  "model": "team.team",
+  "pk": 6,
+  "fields": {
+    "name": "Karen Allen",
+    "profession": "Farmer",
+    "image": "karen_ljI2pKH.jpg",
+    "facebook": "https://www.facebook.com/Anne.Urfriend",
+    "twitter": "https://twitter.com/GiovanniRosaX",
+    "instagram": "https://www.instagram.com/rahkigiovanni/?ysclid=ll7rufoj7f942154901"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 6,
+  "fields": {
+    "name": "Calabrese Broccoli",
+    "category": "Vegetable",
+    "image": "calabrese_broccoli_qYmK7Cy.png",
+    "oldprice": 20.0,
+    "newprice": 13.0,
+    "calories": 33.7,
+    "rating": 3.8,
+    "text": "Broccoli is a green, leafy vegetable that is packed with vitamins, minerals, and antioxidants. It is known for its nutritional value and is considered to be one of the healthiest vegetables. Broccoli can be boiled, steamed, stir-fried, or roasted and is a versatile ingredient that can be used in a variety of dishes.",
+    "description_text": "Broccoli is a nutritious vegetable that belongs to the cruciferous family. It has dark green, tightly packed flower buds and stalks that are rich in fiber, vitamins, and minerals. Broccoli is known for its health benefits, including boosting the immune system and reducing the risk of certain cancers.",
+    "additional_text": "Broccoli can be eaten raw or cooked and is a versatile ingredient in many dishes, including stir-fries, salads, and soups. It is low in calories and high in antioxidants, making it an excellent addition to any healthy diet. Broccoli also contains compounds that may help improve bone health and prevent heart disease.",
+    "created_at": "2023-08-19T13:53:05.867Z",
+    "updated_at": "2023-08-19T13:53:05.867Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 7,
+  "fields": {
+    "name": "Fresh Banana Fruites",
+    "category": "Fresh",
+    "image": "banana_BIIXD32.png",
+    "oldprice": 20.0,
+    "newprice": 14.0,
+    "calories": 88.7,
+    "rating": 4.5,
+    "text": "Bananas are a popular fruit that are high in nutrients, particularly potassium and vitamin C. They are also a good source of fiber and are low in calories. Bananas are versatile and can be eaten raw or used in baking, smoothies, and other dishes.",
+    "description_text": "Fresh bananas are a nutritious and delicious fruit with a soft texture and sweet flavor. They are high in fiber, potassium, and vitamin C, making them a great addition to a healthy diet. Bananas are easy to eat on the go and can be used in many recipes, such as smoothies, baked goods, and salads.",
+    "additional_text": "Fresh bananas are a popular fruit known for their sweet flavor and soft texture. They are a good source of fiber, vitamins, and minerals such as potassium, magnesium, and vitamin C. Bananas are versatile and can be eaten on their own, added to smoothies or baked goods, and are a great snack option.",
+    "created_at": "2023-08-19T13:54:58.779Z",
+    "updated_at": "2023-08-19T13:54:58.779Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 8,
+  "fields": {
+    "name": "White Nuts",
+    "category": "Millets",
+    "image": "white_nuts_50etQZb.png",
+    "oldprice": 20.0,
+    "newprice": 15.0,
+    "calories": 606.8,
+    "rating": 3.5,
+    "text": "Nuts are a type of food that are high in protein, healthy fats, fiber, and a variety of vitamins and minerals. They come in many varieties, including almonds, walnuts, cashews, and peanuts. Nuts are often eaten as a snack or used in cooking, baking, and salads.",
+    "description_text": "Nuts are a type of fruit with a hard outer shell that contains a seed inside. They are a rich source of healthy fats, protein, fiber, vitamins, and minerals. Common types of nuts include almonds, walnuts, pecans, cashews, and peanuts. Nuts can be eaten on their own or added to many recipes for added flavor and nutrition.",
+    "additional_text": "Nuts are also known for their numerous health benefits. They are associated with reducing the risk of heart disease, type 2 diabetes, and some types of cancer. Nuts may also help with weight management, as they can help promote feelings of fullness and reduce appetite. Additionally, nuts are a convenient and delicious snack option that can be enjoyed on the go.",
+    "created_at": "2023-08-19T13:56:06.326Z",
+    "updated_at": "2023-08-19T13:56:06.326Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 9,
+  "fields": {
+    "name": "Vegan Red Tomato",
+    "category": "Vegetable",
+    "image": "tomato_0BMfHtV.png",
+    "oldprice": 20.0,
+    "newprice": 17.0,
+    "calories": 16.0,
+    "rating": 4.5,
+    "text": "Tomatoes are a popular fruit that are high in vitamin C and other nutrients. They are a staple in many vegan diets and can be eaten raw, cooked, or used in sauces and salads. Red tomatoes are the most common variety and are a great source of antioxidants and fiber.",
+    "description_text": "Red tomatoes are a popular fruit that is widely used in cooking. They have a juicy flesh and a bright red color when ripe. Tomatoes are rich in vitamins, minerals, and antioxidants that promote good health. They can be eaten raw or cooked and are a versatile ingredient in many recipes.",
+    "additional_text": "Red tomatoes are a common and versatile fruit that are used in a wide variety of dishes. They are low in calories and high in vitamins, minerals, and antioxidants. Tomatoes are known for their potential health benefits, including reducing the risk of heart disease, cancer, and inflammation. They are also a great source of hydration.",
+    "created_at": "2023-08-19T13:56:55.918Z",
+    "updated_at": "2023-08-19T13:56:55.918Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 10,
+  "fields": {
+    "name": "Mung Bean",
+    "category": "Health",
+    "image": "bean_A6RVivx.png",
+    "oldprice": 20.0,
+    "newprice": 11.0,
+    "calories": 347.0,
+    "rating": 2.5,
+    "text": "Mung beans are a type of legume that are commonly used in Asian cuisine. They are high in protein, fiber, and a variety of vitamins and minerals, and are a popular ingredient in vegetarian and vegan diets. Mung beans can be sprouted, cooked, or ground into flour and used in a variety of dishes.",
+    "description_text": "Mung beans, also known as green gram, are a type of legume that is native to Asia. They are small, green, and oval-shaped with a mild flavor and a slightly crunchy texture. Mung beans are a good source of plant-based protein, fiber, and antioxidants, and are often used in soups, salads, and curries.",
+    "additional_text": "Mung beans are a popular ingredient in many traditional Asian dishes, such as dal and sprouted bean salads. They are a low-glycemic index food, meaning they are digested slowly and can help regulate blood sugar levels. Mung beans are also a good source of iron and folate, making them a great addition to a plant-based diet.",
+    "created_at": "2023-08-19T13:58:07.295Z",
+    "updated_at": "2023-08-19T13:58:07.295Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 11,
+  "fields": {
+    "name": "Brown Hazelnut",
+    "category": "Nuts",
+    "image": "hazelnut_5CSepQA.png",
+    "oldprice": 20.0,
+    "newprice": 12.0,
+    "calories": 628.3,
+    "rating": 5.0,
+    "text": "Brown hazelnuts are a type of nut that are known for their sweet, nutty flavor and crunchy texture. They are high in healthy fats, protein, fiber, and a variety of vitamins and minerals, including vitamin E and magnesium. Brown hazelnuts are often used in baking, chocolate making, and as a topping for salads and oatmeal.",
+    "description_text": "Hazelnuts, also known as filberts, are a type of nut that is native to Europe and Asia. They have a rich, nutty flavor and are often used in baking and confectionery. Hazelnuts are a good source of healthy fats, fiber, and vitamins, and may have benefits for heart health and cognitive function.",
+    "additional_text": "Hazelnuts are a versatile ingredient that can be used in many different recipes. They are a common ingredient in spreads like Nutella and can also be used in cakes, cookies, and other baked goods. Hazelnuts are also a good source of protein and are a popular snack food. Additionally, they are gluten-free and can be enjoyed by people with gluten intolerance or celiac disease.",
+    "created_at": "2023-08-19T14:00:53.820Z",
+    "updated_at": "2023-08-19T14:00:53.821Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 12,
+  "fields": {
+    "name": "Eggs",
+    "category": "Fresh",
+    "image": "eggs_5lSwWIk.png",
+    "oldprice": 20.0,
+    "newprice": 17.0,
+    "calories": 155.1,
+    "rating": 3.3,
+    "text": "Eggs are a nutritious food that are rich in protein, vitamins, and minerals. They can be cooked in many different ways, including boiled, fried, scrambled, and poached. Eggs are a versatile ingredient that can be used in baking, as a protein source in salads and sandwiches, and in many other dishes.",
+    "description_text": "Eggs are a common food that come in a variety of sizes and colors. They are a rich source of protein, vitamins, and minerals, and can be cooked in a variety of ways. Eggs can be a healthy addition to a balanced diet, but should be consumed in moderation as they are high in cholesterol.",
+    "additional_text": "Eggs are a highly nutritious food that are a good source of protein, vitamins, and minerals. They can be cooked in many different ways, such as boiled, fried, or scrambled. Eggs are also affordable and widely available, making them a popular food around the world. However, they may not be suitable for individuals with certain dietary restrictions or allergies.",
+    "created_at": "2023-08-19T14:01:51.076Z",
+    "updated_at": "2023-08-19T14:01:51.076Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 13,
+  "fields": {
+    "name": "Zelco Suji Elaichi Rusk",
+    "category": "Millets",
+    "image": "rusk_0PcYyUt.png",
+    "oldprice": 20.0,
+    "newprice": 15.0,
+    "calories": 478.0,
+    "rating": 2.8,
+    "text": "Zelco Suji Elaichi Rusk is a type of Indian biscuit that is made from a blend of semolina, cardamom, sugar, and ghee. It is a crunchy and crispy snack that is often enjoyed with tea or coffee. Zelco Suji Elaichi Rusk is popular throughout India and is a common snack food in many households.",
+    "description_text": "Zelco Suji Elaichi Rusk is a type of Indian biscuit that is made from semolina flour and flavored with cardamom. It has a crisp texture and is often served with tea or coffee. Zelco Suji Elaichi Rusk is a popular snack in India and other parts of South Asia.",
+    "additional_text": "Zelco Suji Elaichi Rusk is a favorite breakfast item in many Indian households. It is often consumed with milk or tea and is a good source of carbohydrates and energy. The cardamom flavor adds a unique and refreshing taste to the biscuit.",
+    "created_at": "2023-08-24T19:49:48.012Z",
+    "updated_at": "2023-08-24T19:50:28.885Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 14,
+  "fields": {
+    "name": "Courgette",
+    "category": "Vegetable",
+    "image": "courgette_UkTzoxw.png",
+    "oldprice": 20.0,
+    "newprice": 11.0,
+    "calories": 478.0,
+    "rating": 4.1,
+    "text": "Courgette, also known as zucchini, is a type of summer squash that is popular in Mediterranean cuisine. It has a cylindrical shape and a dark green skin, with a white flesh inside that is firm and mildly sweet. Courgettes are low in calories and high in fiber, vitamin C, and potassium. They can be eaten raw, cooked, or grilled, and are often used in salads, stews, and vegetable dishes. Courgette flowers are also edible and are a delicacy in some cuisines.",
+    "description_text": "Courgettes, also known as zucchini, are a type of squash that have a cylindrical shape and a smooth, dark green skin. They have a mild, slightly sweet flavor and are low in calories. Courgettes can be cooked in a variety of ways, such as grilling, sautéing, or roasting, and are a versatile ingredient in many recipes.",
+    "additional_text": "Courgettes, also known as zucchini, are a type of summer squash that are low in calories and high in fiber. They are a good source of vitamin C, potassium, and antioxidants, and are often used in salads, soups, and stir-fries. Courgettes are also a popular ingredient in vegetarian and vegan recipes.",
+    "created_at": "2023-08-24T19:53:53.378Z",
+    "updated_at": "2023-08-24T19:53:53.378Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 15,
+  "fields": {
+    "name": "White Hazelnut",
+    "category": "Nuts",
+    "image": "White_Hazelnut_KXFKXzk.png",
+    "oldprice": 20.0,
+    "newprice": 12.0,
+    "calories": 585.0,
+    "rating": 4.1,
+    "text": "Hazelnuts are a type of nut that are native to Europe and Asia. They have a sweet and nutty flavor and are a rich source of healthy fats, protein, fiber, and various vitamins and minerals, including vitamin E and magnesium. Hazelnuts are often used in baking, chocolate making, and as a topping for salads and oatmeal.",
+    "description_text": "Hazelnuts are small, round nuts that have a hard, brown shell and a sweet, nutty flavor. They are a good source of protein, healthy fats, fiber, and vitamins, and are often used in baking and confectionery. Hazelnuts are also a popular snack food and are used to make nut butter.",
+    "additional_text": "Hazelnuts are a rich source of antioxidants, which help protect the body against oxidative stress and inflammation. They also contain minerals such as iron, magnesium, and phosphorus, which are important for bone health and energy production. Hazelnuts are a delicious and nutritious addition to many meals and snacks.",
+    "created_at": "2023-08-24T19:55:30.404Z",
+    "updated_at": "2023-08-24T19:55:30.404Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 16,
+  "fields": {
+    "name": "Fresh Corn",
+    "category": "Fresh",
+    "image": "Fresh_Corn_u0BP5pg.png",
+    "oldprice": 20.0,
+    "newprice": 17.0,
+    "calories": 88.0,
+    "rating": 4.5,
+    "text": "Fresh corn, also known as sweet corn, is a type of maize that is harvested before the kernels have fully matured. It has a sweet and juicy flavor and can be eaten raw or cooked. Fresh corn is a good source of fiber, vitamins, and antioxidants, and is often used in salads, soups, and as a side dish.",
+    "description_text": "Fresh corn, also known as sweet corn, is a type of maize that is harvested while it is still in its natural, unripe state. It has a sweet, slightly crunchy texture and is often used in salads, soups, and as a side dish. Fresh corn is a good source of fiber, vitamins, and minerals.",
+    "additional_text": "Fresh corn is a rich source of antioxidants, which help protect the body against oxidative stress and inflammation. It also contains lutein and zeaxanthin, which are important for eye health. Fresh corn can be boiled, grilled, or roasted and is a delicious addition to many recipes, such as tacos, salads, and chowders.",
+    "created_at": "2023-08-24T19:57:10.949Z",
+    "updated_at": "2023-08-24T19:57:10.949Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 17,
+  "fields": {
+    "name": "Organic Almonds",
+    "category": "Nuts",
+    "image": "Organic_Almonds_6ZjXxMm.png",
+    "oldprice": 20.0,
+    "newprice": 15.0,
+    "calories": 164.0,
+    "rating": 4.1,
+    "text": "Organic almonds are a type of nut that are grown without the use of synthetic pesticides, fertilizers, or other harmful chemicals. They are high in healthy fats, protein, fiber, and a variety of vitamins and minerals, including vitamin E and magnesium. Organic almonds are often used in baking, snacking, and as a topping for salads and yogurt.",
+    "description_text": "Organic almonds are a type of nut that is grown without the use of synthetic pesticides or fertilizers. They have a hard, brown shell and a sweet, nutty flavor. Organic almonds are a good source of protein, fiber, healthy fats, and vitamin E, and are often used in cooking, baking, and as a snack.",
+    "additional_text": "Organic almonds are grown without the use of synthetic pesticides and fertilizers, making them a healthier and more environmentally friendly option. They are a good source of protein, healthy fats, fiber, and vitamin E. Organic almonds are often used in baking, cooking, and as a snack.",
+    "created_at": "2023-08-24T19:58:33.306Z",
+    "updated_at": "2023-08-24T19:58:33.306Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 18,
+  "fields": {
+    "name": "Mushroom",
+    "category": "Fresh",
+    "image": "mushroom_RjcLrJV.jpg",
+    "oldprice": 20.0,
+    "newprice": 10.0,
+    "calories": 22.2,
+    "rating": 4.8,
+    "text": "Mushrooms are fungi with diverse species found worldwide. They come in various shapes, colors, and sizes. Some are edible and prized for their nutritional value and unique flavors, while others are toxic. Mushrooms play a vital role in ecosystems as decomposers. They have been used in traditional medicine and culinary delights for centuries.",
+    "description_text": "Mushrooms are fascinating fungi that thrive in diverse habitats worldwide. They exhibit a wide array of shapes, colors, and sizes, with some being edible delicacies and others toxic. As essential decomposers, mushrooms play a crucial role in ecosystem balance. For centuries, they have been valued for their culinary and medicinal uses, making them a captivating subject of study.",
+    "additional_text": "Mushrooms possess a remarkable ability to absorb and concentrate environmental substances, making them potential bioindicators for pollution. Some species produce bioactive compounds with medicinal properties, offering promising prospects for pharmaceutical research. Additionally, mushrooms hold cultural significance in various societies, often associated with mystery, folklore, and culinary delights.",
+    "created_at": "2023-08-24T20:02:18.579Z",
+    "updated_at": "2023-08-24T20:02:46.827Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 19,
+  "fields": {
+    "name": "Garlic",
+    "category": "Vegetable",
+    "image": "garlic_sFtdMPo.jpg",
+    "oldprice": 20.0,
+    "newprice": 8.0,
+    "calories": 111.0,
+    "rating": 4.1,
+    "text": "Garlic is a pungent and flavorful bulb widely used in cuisines globally. With a strong aroma and taste, it enhances dishes from savory to sweet. Besides its culinary appeal, garlic boasts potential health benefits due to its antimicrobial and antioxidant properties. It has been valued for centuries in traditional medicine for various ailments.",
+    "description_text": "Garlic is a versatile herb with a distinctive taste and aroma used in culinary creations worldwide. Its bulb contains multiple cloves, each packed with powerful antioxidants and antimicrobial properties. Beyond its culinary charm, garlic has been renowned for its potential health benefits and traditional medicinal uses for ages.",
+    "additional_text": "In addition to its culinary and medicinal attributes, garlic has historical significance, dating back to ancient civilizations like Egypt and Greece. It was used to ward off evil spirits, boost energy, and even as currency. Today, garlic's popularity endures as a staple in countless dishes, promoting both flavor and wellness.",
+    "created_at": "2023-08-24T20:04:17.254Z",
+    "updated_at": "2023-08-24T20:04:17.254Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 20,
+  "fields": {
+    "name": "Chicken",
+    "category": "Meat",
+    "image": "Chicken_xH1U9RL.jpg",
+    "oldprice": 20.0,
+    "newprice": 15.0,
+    "calories": 239.0,
+    "rating": 4.1,
+    "text": "Chicken is a popular poultry meat consumed worldwide. It offers a lean and versatile protein source, making it a staple in various cuisines. From succulent roast chicken to spicy curries and comforting soups, its mild flavor pairs well with diverse ingredients. Chicken is a nutritious and delicious choice for many dishes.",
+    "description_text": "Chicken is a widely consumed poultry meat loved for its tender texture and mild taste. Its versatility makes it a culinary favorite, featuring in an array of dishes from BBQ to stir-fries. As a rich source of protein, chicken provides essential nutrients, making it a popular and nutritious choice globally.",
+    "additional_text": "Beyond its culinary appeal, chicken has a significant economic and cultural impact. It supports a massive industry, providing employment and food security for millions worldwide. Moreover, chicken dishes are deeply embedded in cultural traditions, from fried chicken in the United States to chicken curry in South Asia, showcasing its universal popularity.",
+    "created_at": "2023-08-24T20:07:12.460Z",
+    "updated_at": "2023-08-24T20:07:12.460Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 21,
+  "fields": {
+    "name": "Flour",
+    "category": "Grains",
+    "image": "flour.jpg",
+    "oldprice": 20.0,
+    "newprice": 13.0,
+    "calories": 364.0,
+    "rating": 4.1,
+    "text": "Flour is a fine, powdery substance obtained by grinding grains, legumes, or nuts. It is a fundamental ingredient in baking, creating a wide range of baked goods like bread, cakes, and pastries. With its gluten content, flour is essential for achieving the desired structure and texture in many culinary delights.",
+    "description_text": "Flour is a finely ground powder derived from various grains, such as wheat, corn, or rice. It serves as a crucial ingredient in baking and cooking, providing structure and texture to a myriad of dishes. From fluffy bread to delicate pastries, flour's versatility makes it an indispensable element in the culinary world.",
+    "additional_text": "In addition to its culinary applications, flour has practical uses beyond the kitchen. It is used as a thickening agent in sauces and gravies, as well as a key component in making pasta and noodles. Moreover, flour plays a role in crafting paper, cosmetics, and even as a polishing agent in certain industries.",
+    "created_at": "2023-08-24T20:08:26.568Z",
+    "updated_at": "2023-08-24T20:08:26.568Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 22,
+  "fields": {
+    "name": "Blueberry",
+    "category": "Health",
+    "image": "Blueberry_nqmcdwk.jpg",
+    "oldprice": 20.0,
+    "newprice": 6.0,
+    "calories": 80.0,
+    "rating": 3.1,
+    "text": "Blueberries are small, juicy, and vibrant berries cherished for their delightful flavor and nutritional benefits. Packed with antioxidants, vitamins, and fiber, they promote overall health. Whether enjoyed fresh, in smoothies, or baked into muffins and pies, blueberries add a burst of sweetness and color to a variety of dishes.",
+    "description_text": "Blueberries are small, round, and deeply-colored berries cherished for their sweet and tangy taste. They are a rich source of antioxidants and essential nutrients, supporting heart health and cognitive function. Whether incorporated into salads, yogurt, or desserts, blueberries offer a burst of deliciousness and a nutritious addition to any meal",
+    "additional_text": "Beyond their nutritional value, blueberries have garnered attention for their potential health benefits. Studies suggest that their antioxidants may help reduce inflammation and lower the risk of chronic diseases. These versatile berries can be frozen for prolonged use and are celebrated in various cuisines and diets worldwide.",
+    "created_at": "2023-08-24T20:09:33.073Z",
+    "updated_at": "2023-08-24T20:09:33.073Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 23,
+  "fields": {
+    "name": "Olive",
+    "category": "Health",
+    "image": "olive.jpg",
+    "oldprice": 20.0,
+    "newprice": 11.0,
+    "calories": 115.0,
+    "rating": 4.1,
+    "text": "Olive is a small, oval-shaped fruit that grows on olive trees. It is a staple in Mediterranean cuisine, providing rich, flavorful oil and table olives. High in monounsaturated fats and antioxidants, olives offer numerous health benefits. They add a distinctive taste to salads, pasta, and other dishes, making them a culinary treasure.",
+    "description_text": "Olives are the fruit of olive trees, commonly used to produce olive oil and table olives. With a distinctive taste and various colors, olives feature prominently in Mediterranean cuisine. Rich in healthy fats and antioxidants, they contribute to heart health and culinary delights, enriching salads, pizzas, and Mediterranean dishes.",
+    "additional_text": "Olive cultivation dates back thousands of years, intertwining with ancient civilizations like the Greeks and Romans. The olive tree holds cultural significance, symbolizing peace and wisdom. Olive oil, a cornerstone of the Mediterranean diet, is prized for its health benefits and versatility in cooking, skincare, and traditional remedies.",
+    "created_at": "2023-08-24T20:11:51.907Z",
+    "updated_at": "2023-08-24T20:11:58.742Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 24,
+  "fields": {
+    "name": "Holland Cheese",
+    "category": "Fresh",
+    "image": "Holland_cheese.jpg",
+    "oldprice": 25.0,
+    "newprice": 22.0,
+    "calories": 142.0,
+    "rating": 4.1,
+    "text": "Olive is a small, oval-shaped fruit that grows on olive trees. It is a staple in Mediterranean cuisine, providing rich, flavorful oil and table olives. High in monounsaturated fats and antioxidants, olives offer numerous health benefits. They add a distinctive taste to salads, pasta, and other dishes, making them a culinary treasure.",
+    "description_text": "Olives are the fruit of olive trees, commonly used to produce olive oil and table olives. With a distinctive taste and various colors, olives feature prominently in Mediterranean cuisine. Rich in healthy fats and antioxidants, they contribute to heart health and culinary delights, enriching salads, pizzas, and Mediterranean dishes.",
+    "additional_text": "Olive cultivation dates back thousands of years, intertwining with ancient civilizations like the Greeks and Romans. The olive tree holds cultural significance, symbolizing peace and wisdom. Olive oil, a cornerstone of the Mediterranean diet, is prized for its health benefits and versatility in cooking, skincare, and traditional remedies.",
+    "created_at": "2023-08-24T20:13:02.573Z",
+    "updated_at": "2023-08-24T20:13:18.310Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 25,
+  "fields": {
+    "name": "Mozzarella Cheese",
+    "category": "Fresh",
+    "image": "Mozzarella7.jpg",
+    "oldprice": 30.0,
+    "newprice": 25.0,
+    "calories": 280.1,
+    "rating": 4.1,
+    "text": "Olive is a small, oval-shaped fruit that grows on olive trees. It is a staple in Mediterranean cuisine, providing rich, flavorful oil and table olives. High in monounsaturated fats and antioxidants, olives offer numerous health benefits. They add a distinctive taste to salads, pasta, and other dishes, making them a culinary treasure.",
+    "description_text": "Olives are the fruit of olive trees, commonly used to produce olive oil and table olives. With a distinctive taste and various colors, olives feature prominently in Mediterranean cuisine. Rich in healthy fats and antioxidants, they contribute to heart health and culinary delights, enriching salads, pizzas, and Mediterranean dishes.",
+    "additional_text": "Olive cultivation dates back thousands of years, intertwining with ancient civilizations like the Greeks and Romans. The olive tree holds cultural significance, symbolizing peace and wisdom. Olive oil, a cornerstone of the Mediterranean diet, is prized for its health benefits and versatility in cooking, skincare, and traditional remedies.",
+    "created_at": "2023-08-24T20:14:12.644Z",
+    "updated_at": "2023-08-24T20:14:18.206Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 26,
+  "fields": {
+    "name": "Cow Meat",
+    "category": "Meat",
+    "image": "meat.jpg",
+    "oldprice": 25.0,
+    "newprice": 22.0,
+    "calories": 143.0,
+    "rating": 4.5,
+    "text": "Cow meat, commonly known as beef, is a popular red meat consumed globally. It offers a rich source of protein, essential nutrients, and vitamins like B12 and iron. With various cuts and cooking methods, beef is a versatile ingredient in diverse cuisines, from tender steaks to savory stews.",
+    "description_text": "Cow meat, commonly known as beef, is derived from cattle and is a prevalent source of protein in many diets. Its tender texture and savory flavor make it a favorite in dishes worldwide, ranging from juicy burgers and succulent roasts to flavorful stir-fries and traditional stews.",
+    "additional_text": "Beef is a significant part of culinary heritage in numerous cultures, celebrated in iconic dishes like steak in Argentina, barbecue in the United States, and curry in India. With its diverse cuts, beef caters to a wide range of cooking preferences, making it a beloved and versatile meat choice for countless recipes.",
+    "created_at": "2023-08-24T20:15:19.493Z",
+    "updated_at": "2023-08-24T20:15:19.493Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 27,
+  "fields": {
+    "name": "Rice",
+    "category": "Grains",
+    "image": "rice12.jpg",
+    "oldprice": 20.0,
+    "newprice": 14.0,
+    "calories": 130.0,
+    "rating": 4.1,
+    "text": "Rice is a staple food that sustains billions of people worldwide. It is a versatile grain cultivated in various varieties, such as long-grain, short-grain, and basmati. With its neutral taste and fluffy texture when cooked, rice complements a myriad of dishes, from Asian stir-fries to Latin American rice and beans.",
+    "description_text": "Rice is a fundamental cereal grain central to global diets, serving as a primary food source for many cultures. Available in diverse types, including white, brown, and jasmine, rice offers a blank canvas for flavor incorporation. Its versatility and nutritional value make it an indispensable part of cuisines across the world.",
+    "additional_text": "Rice has a deep-rooted cultural significance in many societies, featuring prominently in religious ceremonies, festivals, and traditional rituals. As a dietary staple, it provides essential carbohydrates and energy, supporting livelihoods for millions of farmers worldwide. The cultivation and consumption of rice are intertwined with history, customs, and a shared appreciation for this humble grain.",
+    "created_at": "2023-08-24T20:24:18.899Z",
+    "updated_at": "2023-08-24T20:24:18.899Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 28,
+  "fields": {
+    "name": "Vermicelli",
+    "category": "Grains",
+    "image": "Vermicelli.jpg",
+    "oldprice": 11.0,
+    "newprice": 9.0,
+    "calories": 330.5,
+    "rating": 4.1,
+    "text": "Vermicelli is a type of thin pasta, often made from wheat or rice flour. Its name, meaning 'little worms' in Italian, reflects its slender, worm-like appearance. Vermicelli is a popular ingredient in various cuisines, used in dishes like soups, salads, stir-fries, and sweet desserts, offering versatility and delectable texture.",
+    "description_text": "Vermicelli is a delicate and thin pasta commonly made from wheat or rice flour. Its fine, thread-like form adds a delightful texture to dishes. This versatile pasta is popular in Asian and Mediterranean cuisines, where it is used in soups, stir-fries, salads, and sweet desserts, catering to diverse culinary preferences.",
+    "additional_text": "Vermicelli's culinary journey extends across continents, with distinct regional variations and names like 'seviyan' in South Asia and 'fideo' in Mexico. In addition to savory preparations, it's a key ingredient in traditional desserts like kheer and falooda, showcasing its adaptability to create both sweet and savory delights in global kitchens.",
+    "created_at": "2023-08-24T20:25:20.219Z",
+    "updated_at": "2023-08-24T20:25:20.219Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 29,
+  "fields": {
+    "name": "Pasta",
+    "category": "Grains",
+    "image": "pasta.jpg",
+    "oldprice": 20.0,
+    "newprice": 16.0,
+    "calories": 131.0,
+    "rating": 4.1,
+    "text": "Pasta, a beloved staple in Italian cuisine, is a versatile food made from durum wheat semolina or other flours. With diverse shapes like spaghetti, penne, and fusilli, pasta offers endless creativity in cooking. Boiled to perfection, it pairs splendidly with various sauces, making it a comforting and timeless choice worldwide.",
+    "description_text": "Pasta is a quintessential Italian dish, loved for its simplicity and diverse shapes. Made from wheat flour, it offers a wide array of options like spaghetti, linguine, and macaroni. Boiled to al dente perfection, pasta complements an array of sauces, making it a delicious and satisfying meal for all palates.",
+    "additional_text": "Pasta's popularity extends far beyond Italy, becoming an integral part of global cuisines. From Japanese ramen to Chinese lo mein, each culture has adapted pasta into their culinary traditions, showcasing its universal appeal. Easy to prepare, affordable, and endlessly customizable, pasta remains a cherished comfort food enjoyed by people of all ages.",
+    "created_at": "2023-08-24T20:37:53.737Z",
+    "updated_at": "2023-08-24T20:38:00.955Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 30,
+  "fields": {
+    "name": "Red Onion",
+    "category": "Vegetable",
+    "image": "onion.jpg",
+    "oldprice": 8.0,
+    "newprice": 4.0,
+    "calories": 32.0,
+    "rating": 4.1,
+    "text": "Red onions are a vibrant and pungent vegetable, prized for their distinctive color and flavor. With their mild sweetness and crisp texture, they are a versatile ingredient in salads, sandwiches, and various cooked dishes. Rich in antioxidants and nutrients, red onions add both taste and nutritional value to a wide range of recipes.",
+    "description_text": "Red onions are a colorful and flavorful variety of onions, with a purplish-red skin and white flesh tinged with red. They possess a milder taste compared to yellow or white onions, making them ideal for raw consumption in salads and pickles. In cooking, they add a beautiful hue and delightful taste to various dishes.",
+    "additional_text": "Red onions are not only a culinary delight but also offer health benefits. They contain quercetin, a powerful antioxidant that may help reduce inflammation and lower the risk of certain chronic diseases. Additionally, their vibrant color makes them an attractive garnish, enhancing the visual appeal of dishes and elevating the overall dining experience.",
+    "created_at": "2023-08-24T20:39:10.499Z",
+    "updated_at": "2023-08-24T20:39:10.499Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 31,
+  "fields": {
+    "name": "Lime",
+    "category": "Health",
+    "image": "lime_org_j.jpg",
+    "oldprice": 5.0,
+    "newprice": 3.0,
+    "calories": 30.1,
+    "rating": 4.1,
+    "text": "Lime is a small, green citrus fruit cherished for its tangy and zesty flavor. It adds brightness to a myriad of dishes, from beverages like margaritas and lemonades to savory dishes like ceviche and Thai curries. With its high vitamin C content, lime is a refreshing and nutritious addition to various recipes.",
+    "description_text": "Lime is a citrus fruit with a vibrant green color and a refreshing, tangy taste. Its aromatic zest and juicy flesh lend delightful flavor to dishes, desserts, and beverages. High in vitamin C and antioxidants, lime offers health benefits and is a cherished ingredient in cuisines worldwide.",
+    "additional_text": "Beyond its culinary applications, lime has practical uses, too. Its acidic properties make it an excellent cleaning agent, removing stains and limescale. Lime juice is also utilized in cosmetics and personal care products for its natural refreshing scent and skin-brightening properties. This versatile fruit continues to captivate both chefs and non-culinary enthusiasts alike.",
+    "created_at": "2023-08-24T20:40:10.534Z",
+    "updated_at": "2023-08-24T20:40:10.534Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 32,
+  "fields": {
+    "name": "Green Pepper",
+    "category": "Vegetable",
+    "image": "green_pepper.jpg",
+    "oldprice": 10.0,
+    "newprice": 7.0,
+    "calories": 20.1,
+    "rating": 4.1,
+    "text": "Green peppers, also known as bell peppers, are crunchy and mildly sweet vegetables. With their vibrant green color, they add freshness and visual appeal to a variety of dishes. Rich in vitamins C and A, green peppers are a nutritious choice for salads, stir-fries, and stuffed recipes, enhancing both flavor and health benefits.",
+    "description_text": "Green peppers, or bell peppers, are crisp and mildly sweet vegetables with a distinct green color. Their versatility makes them a popular addition to salads, stir-fries, fajitas, and stuffed dishes. High in vitamins C and A, green peppers not only provide delightful flavor but also contribute to a healthy diet.",
+    "additional_text": "Green peppers are an essential ingredient in various cuisines worldwide. When allowed to ripen, they transform into other colorful varieties like red, yellow, and orange, each offering unique flavors. Packed with antioxidants, green peppers support immunity and digestive health, making them a nutritious and delightful addition to countless recipes.",
+    "created_at": "2023-08-24T20:41:01.241Z",
+    "updated_at": "2023-08-24T20:41:01.241Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 33,
+  "fields": {
+    "name": "Pomegranate",
+    "category": "Fresh",
+    "image": "trp_pomegran_j.jpg",
+    "oldprice": 20.0,
+    "newprice": 18.0,
+    "calories": 82.7,
+    "rating": 4.1,
+    "text": "Pomegranate is a unique and flavorful fruit with a distinctive ruby-red arils. Rich in antioxidants and vitamins, it promotes heart health and overall well-being. Pomegranate juice and arils add a burst of tangy sweetness to salads, desserts, and beverages, making it a cherished and nutritious fruit enjoyed worldwide.",
+    "description_text": "Pomegranate is a jewel-like fruit with juicy, ruby-red arils. Renowned for its rich antioxidant content, it offers numerous health benefits. Its sweet and tart flavor enhances both savory and sweet dishes, making it a sought-after ingredient in salads, marinades, desserts, and refreshing beverages.",
+    "additional_text": "Pomegranate's historical significance stretches back to ancient civilizations, symbolizing fertility, prosperity, and rebirth in various cultures. Its arils and juice are utilized in traditional medicines for their potential anti-inflammatory and anti-aging properties. This ancient fruit continues to captivate modern palates and is celebrated for its unique taste and healthful qualities.",
+    "created_at": "2023-08-24T20:41:53.098Z",
+    "updated_at": "2023-08-24T20:41:53.098Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 34,
+  "fields": {
+    "name": "Rosemary",
+    "category": "Health",
+    "image": "rosemary.jpg",
+    "oldprice": 25.0,
+    "newprice": 21.0,
+    "calories": 3.9,
+    "rating": 4.1,
+    "text": "Rosemary is an aromatic herb with needle-like leaves and a distinct pine-like fragrance. It is a staple in Mediterranean cuisine, adding a savory flavor to roasted meats, vegetables, and soups. Beyond culinary use, rosemary is prized for its potential health benefits, and its essential oil is employed in aromatherapy and natural remedies.",
+    "description_text": "Rosemary is an aromatic herb with slender, needle-like leaves and a woody fragrance. Widely used in cooking, its earthy flavor enriches various dishes. Beyond the kitchen, rosemary's essential oil is valued in aromatherapy for relaxation. This versatile herb adds both taste and aroma to culinary and wellness experiences.",
+    "additional_text": "Rosemary, a fragrant evergreen herb with needle-like leaves, delights both the culinary and aromatic realms. Its distinct pine-like aroma enhances dishes while offering potential health benefits. Revered through history for memory and mood improvement, rosemary symbolizes remembrance and loyalty. A versatile treasure nature bestows.",
+    "created_at": "2023-08-24T20:46:22.232Z",
+    "updated_at": "2023-08-24T20:46:22.232Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 35,
+  "fields": {
+    "name": "Green Onion",
+    "category": "Vegetable",
+    "image": "green_onion.jpg",
+    "oldprice": 10.0,
+    "newprice": 3.0,
+    "calories": 32.3,
+    "rating": 4.1,
+    "text": "Green onions, also known as scallions or spring onions, are slender and mild-flavored vegetables. They feature dark green tops and white bulbs, offering a delightful contrast in color and taste. Versatile in cooking, they enhance dishes as garnishes or main ingredients, adding a fresh and subtle onion flavor to various recipes.",
+    "description_text": "Green onions, with their vibrant green stalks and mild onion taste, are young, immature onions harvested before they fully develop bulbs. These slender vegetables are a versatile addition to salads, stir-fries, soups, and omelets, imparting a delicate onion flavor and visual appeal to an array of dishes.",
+    "additional_text": "Green onions are a staple in Asian cuisines, where they are commonly used in dishes like noodle soups and dumplings. In addition to their culinary uses, green onions are easy to grow in home gardens, making them a popular choice for home cooks and gardeners alike. Their versatility and mild flavor make them a cherished ingredient worldwide.",
+    "created_at": "2023-08-24T20:47:21.132Z",
+    "updated_at": "2023-08-24T20:47:21.132Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 36,
+  "fields": {
+    "name": "Lemon",
+    "category": "Health",
+    "image": "lmn_lemon_P_j.jpg",
+    "oldprice": 12.0,
+    "newprice": 6.0,
+    "calories": 28.9,
+    "rating": 4.1,
+    "text": "Lemon is a bright yellow citrus fruit, known for its tangy and refreshing flavor. It is widely used in culinary and beverage preparations, enhancing dishes with its zesty taste. Rich in vitamin C, lemons offer numerous health benefits and are a beloved fruit enjoyed in various cuisines globally.",
+    "description_text": "Limon, the Turkish word for 'lemon,'refers to the bright yellow citrus fruit known for its tangy taste and aromatic zest. It is a versatile ingredient in Turkish cuisine, used to add a burst of flavor to savory dishes, desserts, and beverages, making it a cherished and essential fruit in Turkish culinary traditions.",
+    "additional_text": "In Turkey, limon holds cultural significance beyond its culinary use. It is used in traditional remedies for its potential health benefits, believed to aid digestion and boost the immune system. Moreover, limon's refreshing scent is utilized in aromatherapy and household cleaning products, showcasing its diverse applications in daily life.",
+    "created_at": "2023-08-24T20:48:06.743Z",
+    "updated_at": "2023-08-24T20:48:06.743Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 37,
+  "fields": {
+    "name": "Red Wine Vinegar",
+    "category": "Fluid",
+    "image": "vinegar.jpg",
+    "oldprice": 40.0,
+    "newprice": 30.0,
+    "calories": 3.0,
+    "rating": 4.1,
+    "text": "Red wine vinegar is a tangy and flavorful vinegar made from fermented red wine. It adds depth to dressings, marinades, and sauces, enhancing dishes with its characteristic sharpness. With its distinctive taste and versatility, red wine vinegar is a popular choice in various cuisines, elevating both savory and sweet recipes.",
+    "description_text": "Red wine vinegar is a piquant vinegar produced through the fermentation of red wine. Its distinct flavor profile boasts a combination of acidity and fruitiness, adding a lively tang to dishes. From salads and pickles to sauces and glazes, red wine vinegar is a cherished ingredient in culinary creations worldwide.",
+    "additional_text": "In addition to its culinary uses, red wine vinegar has applications beyond the kitchen. Its acidic nature makes it a natural cleaning agent, effective in removing stains and odors. Moreover, it is used in natural remedies for its potential health benefits, such as aiding digestion and supporting blood sugar levels.",
+    "created_at": "2023-08-24T20:49:03.577Z",
+    "updated_at": "2023-08-24T20:49:03.577Z"
+  }
+},
+{
+  "model": "shop.shopproduct",
+  "pk": 38,
+  "fields": {
+    "name": "Olive Oil",
+    "category": "Fluid",
+    "image": "olive_oil.jpg",
+    "oldprice": 25.0,
+    "newprice": 23.0,
+    "calories": 8841.0,
+    "rating": 4.1,
+    "text": "Olive oil is a widely used cooking oil obtained from olives through pressing. It comes in various grades, with extra virgin olive oil being the highest quality and most flavorful. With its heart-healthy monounsaturated fats, antioxidants, and distinctive taste, olive oil is a cherished staple in global cuisines.",
+    "description_text": "Olive oil is a prized culinary oil extracted from olives, the fruit of the olive tree. Known for its golden hue and fruity aroma, it is rich in monounsaturated fats, antioxidants, and vitamins. Its versatility extends to dressings, sautéing, roasting, and baking, making olive oil a cherished and essential ingredient worldwide.",
+    "additional_text": "Beyond its culinary significance, olive oil has been revered for centuries for its cultural, medicinal, and cosmetic uses. It holds symbolic importance in ancient traditions and religious ceremonies. With its potential health benefits, it is a key component in the Mediterranean diet, contributing to its reputation as a healthy and flavorful oil.",
+    "created_at": "2023-08-24T20:49:54.529Z",
+    "updated_at": "2023-08-24T20:57:44.922Z"
+  }
+},
+{
+  "model": "api_recipes.recipes",
+  "pk": 3,
+  "fields": {
+    "name": "Shrimp Taco",
+    "summary": "Enjoy a great meal even on a busy weeknight with these shrimp tacos. They’re so quick to prepare and seasoned with a flavorful blend of spices and herbs.",
+    "image": "tacos.jpg",
+    "type": "Taco",
+    "addition_pic": "3rec.jpg",
+    "preparation": "20 minutes",
+    "cooking": "10 minutes",
+    "services": "4 Services",
+    "ingredients": "1lb medium shrimp (thawed & peeled), 1 tbsp olive oil, ½ tsp garlic powder, ½ tsp onion powder, ½ tsp paprika, smoked, ½ tsp ground cumin, ½ tsp chili powder, 10 medium flour tortillas.  For Toppings:  sour cream, salsa, iceberg lettuce, tomatoes, cilantro",
+    "instructions": "Prep shrimp. If frozen, run them under cool water until thawed. Peel them and remove the tails. Meanwhile, prep your toppings. Add the shrimp to a skillet along with the olive oil and spices. Cook over medium-high heat until the shrimp are no longer pink, flipping/stirring them occasionally. Assemble tacos as desired and serve immediately.",
+    "created_at": "2023-08-12T09:26:17.901Z",
+    "updated_at": "2023-08-24T21:46:41.641Z",
+    "products": [
+      9,
+      19,
+      38
+    ]
+  }
+},
+{
+  "model": "api_recipes.recipes",
+  "pk": 4,
+  "fields": {
+    "name": "Honey Garlic Chicken Wings",
+    "summary": "These wings are easy to make in the air fryer and will satisfy all your cravings for a tasty and indulgent snack. Whether you're hosting a party or just looking for a delicious appetizer, these wings are sure to impress your guests and have them begging for the recipe!",
+    "image": "wings.jpg",
+    "type": "Main",
+    "addition_pic": "4rec_mOojfXV.jpg",
+    "preparation": "15 minutes",
+    "cooking": "20 minutes",
+    "services": "4 Services",
+    "ingredients": "1 tablespoon baking powder1 teaspoon salt, 1/2 teaspoon black pepper, 1/2 teaspoon garlic powder, 1/2 teaspoon paprika, 1/4 teaspoon cayenne pepper, 2 pounds chicken wings, 1/2 cup honey, 1/4 cup soy sauce, 2 cloves garlic (minced), 1 tablespoon grated fresh ginger root, 1 tablespoon cornstarch, 1 tablespoon water, 2 tablespoons green onions.",
+    "instructions": "Preheat the air fryer to 400 degrees F (200 degrees C). Mix baking powder, salt, black pepper, garlic powder, paprika, and cayenne pepper together in a small bowl. Pat chicken wings dry with paper towels, then toss them in spice mixture until evenly coated. Arrange wings in a single layer in the air fryer basket. Cook wings in the preheated air fryer until crispy and golden brown, juices are clear, and meat is no longer pink at the bone, 20 to 25 minutes. An instant-read thermometer inserted near the bone should read 165 degrees F (74 degrees C). Meanwhile, make the honey garlic sauce. Stir honey, soy sauce, garlic, and ginger together in a small saucepan over medium heat. In a separate small bowl, whisk together cornstarch and water until smooth, then add to the saucepan. Cook until sauce thickens, 1 to 2 minutes. Transfer wings to a large bowl, pour honey garlic sauce over wings, and toss to coat evenly. Garnish with chopped green onions and serve hot.",
+    "created_at": "2023-08-12T09:28:28.548Z",
+    "updated_at": "2023-08-24T21:45:44.784Z",
+    "products": [
+      9,
+      19,
+      20,
+      35
+    ]
+  }
+},
+{
+  "model": "api_recipes.recipes",
+  "pk": 5,
+  "fields": {
+    "name": "Blueberry Cocktail",
+    "summary": "Drinking blueberry juice is a great way to add more antioxidants to your diet. The darker the berries are, the more antioxidants they have.",
+    "image": "fivecoc.jpg",
+    "type": "Juice",
+    "addition_pic": "5rec_3zC4Lc0.jpg",
+    "preparation": "13 minutes",
+    "cooking": "12 minutes",
+    "services": "24 Services",
+    "ingredients": "1/2 tbsp lemon juice, 3/2 tbsp sugar, 2 cups ice, 8 oz blueberries, ½ cup water, 1 tsp rosemary, 16 oz pomegranates",
+    "instructions": "Extract pomegranate juice: place a piece of cheesecloth over a medium bowl. Add a handful of pomegranate seeds in the middle of the cheesecloth fold it in half. Juice the blueberries: put blueberries and rosemary through a juicer and collect the juice in a pitcher. Add water to the juicer: this helps further process the leftover blueberry flesh inside the machine. Combine the juices: add pomegranate juice to the pitcher. Add sugar to the juice: to balance out the tartness. Add lemon juice to the pitcher: this adds more depth of flavor to the juice. Serve: you can pour the juice into 4 glasses and serve immediately or chill the pitcher before serving.",
+    "created_at": "2023-08-12T09:30:15.528Z",
+    "updated_at": "2023-08-24T21:44:45.034Z",
+    "products": [
+      22,
+      33,
+      34,
+      36
+    ]
+  }
+},
+{
+  "model": "api_recipes.recipes",
+  "pk": 6,
+  "fields": {
+    "name": "Brick-Oven Pizza",
+    "summary": "This simple brick-oven pizza recipe has been made famous by several well-known, Brooklyn wood-fire pizzerias. Best accompanied by ice-cold, pilsner-style lager beer.",
+    "image": "pizza6.jpg",
+    "type": "Fastfood",
+    "addition_pic": "6rec.jpg",
+    "preparation": "30 minutes",
+    "cooking": "10 minutes",
+    "services": "16 Pieces",
+    "ingredients": "Dough: ¼ cup warm water, 1 teaspoon active dry yeast, 1 cup cold water, 1 teaspoon salt, 3 cups bread flour, 1 tablespoon extra-virgin olive oil.  Toppings: 6 ounces low moisture mozzarella cheese (thinly sliced), ½ teaspoon dried oregano, ¼ teaspoon freshly ground black pepper, ½ cup no salt added canned crushed tomatoes, 2 tablespoons extra-virgin olive oil, 6 leaves fresh basil, torn",
+    "instructions": "Make the dough: Pour warm water into a large bowl, then sprinkle yeast over the top. Let stand for 5 minutes. Stir in cold water and salt. Stir in flour, 1 cup at a time until incorporated. Knead dough on a floured surface until smooth, about 10 minutes. Divide in half and form into two tight dough balls. Coat with olive oil and refrigerate in a sealed container for at least 16 hours. Be sure to use a big enough container to allow dough to rise. Make the pizzas: Remove dough from the refrigerator one hour prior to using. Preheat the oven, with a pizza stone on the lowest rack, to 550 degrees F (288 degrees C). Lightly dust a pizza peel with flour. Prepare the first pizza: Lightly dust one dough ball with flour and stretch gradually until about 14 inches in diameter, or about the size of the pizza stone. Place on the floured peel. Lay 1/2 of the mozzarella on the crust, then sprinkle 1/4 teaspoon oregano and 1/8 teaspoon pepper over the top. Randomly arrange 1/4 cup crushed tomatoes over the pizza, leaving some empty areas, then drizzle 1 tablespoon olive oil over top. With a quick back and forth jerk, make sure dough will release from the peel easily. Place the tip of the peel at the back of the preheated pizza stone, and remove the peel so that the pizza is left on the stone. Bake in the preheated oven until the crust begins to brown, 4 to 6 minutes. Slide the pizza onto the peel and remove from the oven; then slide off the peel onto a work surface. Sprinkle 1/2 of the basil leaves randomly over the pizza. Cut into wedges and serve.",
+    "created_at": "2023-08-12T09:33:52.778Z",
+    "updated_at": "2023-08-24T21:43:39.298Z",
+    "products": [
+      9,
+      12,
+      18,
+      21,
+      23,
+      25,
+      38
+    ]
+  }
+},
+{
+  "model": "api_recipes.recipes",
+  "pk": 7,
+  "fields": {
+    "name": "Peanut Butter Cookies",
+    "summary": "Peanut butter cookies are a classic dessert, and this recipe takes them to the next level with added oats, honey, and chunks of semisweet chocolate!",
+    "image": "cake_PxJP4H3.jpg",
+    "type": "Dessert",
+    "addition_pic": "1rec_NHkQ9TI.jpg",
+    "preparation": "13 minutes",
+    "cooking": "12 minutes",
+    "services": "24 Pieces",
+    "ingredients": "1 ½ cups all purposes flour (unbleanched), ⅓ cuprolled oats, 1 tsp baking soda, ¼ tsp salt, 1 cup crunchy peanut butter, 1 cup brown sugar (packed), ½ cup unsalted butter, ¼ cup honey, 1 egg, 1 tsp vanilla extract, 1 oz semisweet chocolate (5 squares)",
+    "instructions": "Mix the flour, oats, baking soda, and salt in medium bowl. Using an electric mixer, beat the peanut butter, brown sugar, butter, honey, egg, and vanilla in large bowl until well blended. Stir the dry ingredients into the peanut butter mixture in 2 additions. Stir in the chopped chocolate. Cover and refrigerate for about 30 minutes until the dough is firm and no longer sticky. Preheat the oven to 350 degrees F. Butter two heavy large baking sheets. With hands, roll 1 heaping tablespoonful of dough for each cookie into 1¾ inch diameter balls. Arrange the cookies on the prepared baking sheets, spacing them 2½ inches apart. Bake the cookies for about 12 minutes until puffed, beginning to brown on top and still very soft to touch.  Cool the cookies on baking sheets for 5 minutes. Using a metal spatula, transfer cookies to rack and cool completely. Serve and enjoy!",
+    "created_at": "2023-08-24T21:23:24.967Z",
+    "updated_at": "2023-08-24T21:23:24.967Z",
+    "products": [
+      21
+    ]
+  }
+},
+{
+  "model": "api_recipes.recipes",
+  "pk": 8,
+  "fields": {
+    "name": "Tomato Soup",
+    "summary": "If you're looking for comfort food, look no further. This creamy and delicious Instant Pot tomato soup recipe warms the soul from the inside out. Garnish the tomato soup with Parmesan cheese, oregano, and/or basil. Serve with grilled cheese for the ultimate cozy meal and enjoy!",
+    "image": "soup_F4h0VX9.jpg",
+    "type": "Soup",
+    "addition_pic": "2rec_6razRDg.jpg",
+    "preparation": "20 minutes",
+    "cooking": "30 minutes",
+    "services": "6 Services",
+    "ingredients": "1 tablespoon olive oil, 4 stalks celery (chopped), 1 cup chopped carrot, 1 small yellow onion (chopped), 2 cloves garlic (chopped), 4 cups vegetable broth, 1 (14.5 ounce) can fire-roasted diced tomatoes, 1 (14.5 ounce) can crushed San Marzano tomatoes, 3 tablespoons tomato paste, 2 teaspoons dried basil, salt and ground black pepper to taste, ¼ cup butter, ¼ cup all-purpose flour, 1 cup milk, ½ cup grated Parmesan cheese, 1 tablespoon raw cane sugar (Optional), 1 teaspoon red pepper flakes (Optional).",
+    "instructions": "Turn on a multi-functional pressure cooker (such as Instant Pot®) and select Saute function. Add olive oil, celery, carrot, onion, and garlic. Cook for 5 minutes, stirring occasionally. Stir in vegetable broth, diced and crushed tomatoes, tomato paste, basil, salt, and pepper. Close and lock the lid. Select high pressure according to manufacturer's instructions; set timer for 6 minutes. Allow 10 to 15 minutes for pressure to build. Meanwhile, melt butter in a small saucepan over low heat. Stir in flour until a smooth, thick paste forms, about 3 minutes. Release pressure naturally for 2 minutes according to manufacturer's instructions. Release remaining pressure by opening the valve to vent. Use an immersion blender to carefully puree the hot soup. Select Saute function again; set timer for 3 minutes. Add flour paste, stirring continuously. Add milk, Parmesan cheese, sugar, and red pepper flakes. Season with more salt and pepper if needed. Stir to combine until the timer ends.",
+    "created_at": "2023-08-24T21:26:44.640Z",
+    "updated_at": "2023-08-24T21:26:44.640Z",
+    "products": [
+      9,
+      19,
+      25,
+      35,
+      38
+    ]
+  }
+},
+{
+  "model": "api_recipes.recipes",
+  "pk": 9,
+  "fields": {
+    "name": "Pasta",
+    "summary": "Not only do we have amazing markets here in Palm Beach Gardens but our farmers markets are spectacular. I got 4 Cubanelle peppers and grilled 2 with our steak dinner. Looking at the remaining 2, this dish came to me. Enjoy with your favorite pasta, spaghetti squash, or sweet potato noodles.",
+    "image": "pasta_HOAJ2SL.jpg",
+    "type": "Pasta",
+    "addition_pic": "7rec.jpg",
+    "preparation": "10 minutes",
+    "cooking": "50 minutes",
+    "services": "4 Services",
+    "ingredients": "2 tablespoons olive oil Cubanelle peppers (chopped) , 2 cloves garlic (minced) , 1 pound ground veal, ½ pound ground chuck, 1 (28 ounce) can crushed tomatoes, 1 tablespoon Italian seasoning, 2 teaspoons sea salt, 1 teaspoon ground black pepper",
+    "instructions": "Heat olive oil in a large saucepan over medium heat. Add Cubanelle peppers; cook and stir until softened, about 5 minutes. Stir in garlic; cook until fragrant, about 30 seconds. Stir veal and chuck into the saucepan; cook, breaking up gently with a wooden spoon, until browned, about 10 minutes. Add crushed tomatoes, Italian seasoning, salt, and pepper. Bring sauce to a boil; reduce heat to low and simmer, covered, until flavors combine, about 30 minutes.",
+    "created_at": "2023-08-24T21:30:48.913Z",
+    "updated_at": "2023-08-24T21:30:48.913Z",
+    "products": [
+      9,
+      19,
+      38
+    ]
+  }
+},
+{
+  "model": "api_recipes.recipes",
+  "pk": 10,
+  "fields": {
+    "name": "Bedouin Meat Rice",
+    "summary": "That day, when I made her style, B said, “Thaatha, give chai with it, anyway it will be dry.” I just looked at him and said, “This time, it isn’t”. He sat quietly eating it and remarked, “Hmm… it really isn’t!” 😀 So finally I stuck gold with her recipe. Will tweak it as per my family’s liking and post it sometime in the future, InShaAllah…",
+    "image": "rice.jpg",
+    "type": "Main",
+    "addition_pic": "8rec_36CX7C4.jpg",
+    "preparation": "30 minutes",
+    "cooking": "45 minutes",
+    "services": "6 Services",
+    "ingredients": "500 gm beef/ mutton/ lamb cubes refer notes 1 tbsp ghee, 2 large loomi dried lime, 4 cinnamon sticks, 4 cloves, 6 green cardamoms, 2 cups water, Salt to taste, 3 cups basmati rice soaked for 30 minutes and drained, 4 green chillies chopped.  FOR GARNISH: 1 tbsp ghee, 4 tbsp pine nuts, 4 tbsp raisins, 1/2 bunch coriander leaves chopped",
+    "instructions": "Wash the meat well and allow to drain. In a pressure cooker, heat ghee. Give a cut to the loomi and add to the ghee. Bruise the cardamoms and add along with the remaining whole spices. Briefly fry them for a couple of minutes. Add the meat and salt. Cook stirring till the meat is slightly browned and there is no moisture. Add the water and close the lid of the cooker. Cook for 6-8 whistles till the meat is done. Switch off and allow the pressure to go completely. Open the cooker. Drain the meat and spices and reserve the stock. Measure the stock and add enough HOT water to make it a total of 5 cups. Pour the liquid into a big saucepan and bring it to boil. Add the cooked meat, drained rice and green chillies and bring it to a rolling boil. Keep on low flame and cook on closed lid til the water is drained. Cover the top with aluminium foil and cook on steam for a further 10 minutes on low flame. Switch off and allow it to rest for another 10 minutes. Meanwhile, heat ghee for the garnish and fry the pine nuts. Add the raisins and toss till puffed. Switch off and drizzle over the rice, Sprinkle in the coriander leaves and immediately close the lid to keep the flavors intact. Toss the rice well and serve hot with daqoos or salata hara.",
+    "created_at": "2023-08-24T21:34:32.289Z",
+    "updated_at": "2023-08-24T21:34:32.289Z",
+    "products": [
+      8,
+      26,
+      27,
+      31,
+      32
+    ]
+  }
+},
+{
+  "model": "api_recipes.recipes",
+  "pk": 12,
+  "fields": {
+    "name": "Cheeseburger",
+    "summary": "Super easy, just go down to your local farmers market and pick up some fresh ingredients from local purveyors to make an amazingly light but meaty late-afternoon grilled burger. Heirloom tomatoes, arugula, red onions, local cheese, and grass-fed beef make this 'Farmers Market Burger' a sure thing.",
+    "image": "burger.jpg",
+    "type": "Fastfood",
+    "addition_pic": "9rec.jpg",
+    "preparation": "35 minutes",
+    "cooking": "8 minutes",
+    "services": "6 Services",
+    "ingredients": "Seasoning Mixture: ⅔ cup sea salt, 1 ounce dried porcini mushrooms, 2 teaspoons dried thyme, 2 teaspoons garlic powder, 1 teaspoon freshly ground black pepper, 1 teaspoon red pepper flakes. Aioli: 2 egg yolks, ½ lemon, juiced, 1 teaspoon finely chopped garlic, 1 teaspoon finely chopped fresh dill, ¾ cup canola oil, ¼ cup olive oil. Pickled Red Onions: 1 pound red onions, sliced into half moons, ½ cup red wine vinegar, 2 teaspoons white sugar, salt and ground black pepper to taste.  Burgers: 6 brioche buns (halved), 2 pounds ground beef, 9 ounces crumbled goat cheese (chevre), 12 slices heirloom tomatoes, 3 cups arugula.",
+    "instructions": "Combine sea salt, porcini mushrooms, thyme, garlic powder, 1 teaspoon black pepper, and red pepper flakes in a food processor; blend until thoroughly mixed. Pour seasoning mixture into a bowl. Combine egg yolks, lemon juice, garlic, and dill in the food processor; blend, pouring in canola oil and olive oil in a steady stream until aioli is thick and smooth. Combine sliced onions, red wine vinegar, sugar, salt, and pepper in an airtight container. Let marinate, at least 15 minutes. Preheat an outdoor grill for medium heat and lightly oil the grate. Spread buns on grill and toast until golden,30 seconds to 1 minute. Transfer to a serving platter. Spread some aioli over each half. Shape ground beef into 6 large patties. Sprinkle seasoning mixture generously over both sides. Increase grill heat to high. Grill patties until browned and an instant-read thermometer inserted into the center reads 160 degrees F (71 degrees C), about 4 minutes per side. Place 1 cooked patty on the bottom of each toasted bun. Top each with 3 tablespoons goat cheese, 2 tomato slices,1 heaping tablespoon pickled red onions, and 1/2 cup arugula. Cover with top half of the bun.",
+    "created_at": "2023-08-24T21:39:36.962Z",
+    "updated_at": "2023-08-24T21:39:36.962Z",
+    "products": [
+      9,
+      12,
+      18,
+      19,
+      23,
+      25,
+      26,
+      30,
+      36,
+      37
+    ]
+  }
+},
+{
+  "model": "blogs.blogs",
+  "pk": 2,
+  "fields": {
+    "blog_name": "What is Organic Food?",
+    "writer": "Deep Dhankani",
+    "image": "prd1_2xrbLdN.png",
+    "addition_image": "",
+    "abstract": "Organic foods are foods produced by methods complying with the standards of organic farming.",
+    "summary": "Organic food refers to agricultural products that are grown and processed without the use of synthetic chemicals, such as pesticides, fertilizers, antibiotics, genetically modified organisms (GMOs), and irradiation. Organic farming practices emphasize the use of natural methods and techniques to maintain soil fertility, control pests and diseases, and promote the overall health and well-being of plants and animals.",
+    "titlefirst": "Growing popularity of organic food",
+    "contextfirst": "Health and Wellness Awareness: Increasing awareness about the potential health risks associated with synthetic pesticides, antibiotics, and hormones used in conventional farming has led many consumers to opt for organic food. People are becoming more conscious of what they eat and the impact it may have on their well-being.\r\nEnvironmental Concerns: Organic farming practices promote sustainability and environmental conservation. By avoiding synthetic chemicals, organic farmers aim to minimize soil erosion, reduce water pollution, and preserve biodiversity. Consumers who are concerned about the environmental impact of conventional agriculture choose organic products to support more sustainable food production methods.\r\nFood Safety Concerns: The occurrence of foodborne illnesses and contamination incidents in recent years has raised concerns about the safety of the food supply. Organic food is often seen as a safer option since it prohibits the use of certain chemicals and emphasizes natural, non-toxic pest and disease control methods.\r\nIncreased Availability and Accessibility: As the demand for organic food has grown, its availability and accessibility have also increased. Many supermarkets, grocery stores, and online platforms now offer a wide range of organic products, making them more accessible to consumers. Additionally, the number of organic farms and farmers’ markets has also been on the rise.\r\nPerception of Better Quality: Organic food is often associated with higher quality and superior taste. Many consumers believe that organic products, which are typically grown in healthier soil and allowed to ripen naturally, offer superior flavor, texture, and nutritional content compared to conventionally grown counterparts.",
+    "titlesecond": "Health Benefits of Organic Food",
+    "contextsecond": "Reduced Pesticide Exposure: Organic farming prohibits the use of synthetic pesticides, which can result in lower pesticide residues in organic produce. Studies have found that individuals who consume organic food have lower levels of pesticide metabolites in their bodies compared to those who consume conventionally grown food. Reducing pesticide exposure may be particularly important for vulnerable populations such as pregnant women, infants, and children.\r\nNutrient Content: Some studies suggest that organic fruits, vegetables, and grains may contain higher levels of certain nutrients, such as vitamin C, iron, magnesium, and certain antioxidants, compared to conventionally grown counterparts. However, the differences in nutrient content can vary depending on various factors, including soil quality, crop variety, and farming practices.\r\nAntibiotic and Hormone-Free: Organic animal products, such as meat, poultry, eggs, and dairy, come from animals that are raised without the use of antibiotics or growth hormones. This may reduce the risk of antibiotic resistance and limit exposure to potentially harmful hormone residues.\r\nReduced Exposure to GMOs: Genetically modified organisms (GMOs) are not allowed in organic food production. Choosing organic can be a way to avoid GMOs, which some individuals have concerns about regarding potential long-term health effects.\r\nNo Artificial Additives: Organic food production prohibits the use of artificial preservatives, flavors, colors, and sweeteners commonly found in processed foods. By choosing organic, individuals can reduce their consumption of these additives.",
+    "titlethird": null,
+    "contextthird": "",
+    "titlefourth": null,
+    "contextfourth": null,
+    "created_at": "2023-08-18T19:19:32.633Z",
+    "updated_at": "2023-08-18T19:59:02.229Z"
+  }
+},
+{
+  "model": "blogs.blogs",
+  "pk": 3,
+  "fields": {
+    "blog_name": "Vitamins in Food",
+    "writer": "Abby Driver",
+    "image": "prd2.png",
+    "addition_image": "forblog2.jpg",
+    "abstract": "Your body needs foods that are rich in vitamins to run.",
+    "summary": "Your body needs foods that are rich in vitamins to run.Your body needs foods that are rich in vitamins to run. Vitamins give your body the building blocks it needs to carry out all manner of tasks, from forming strong teeth and maintaining brain function, to fighting off infection and growing healthy hair.\r\n\r\nWhile there is a place for taking supplements, especially for vitamins that are hard to get from food alone such as consuming one of the best vitamin D supplements when necessary, getting as many nutrients from real food as much as possible is always best.",
+    "titlefirst": "BEEF LIVER",
+    "contextfirst": "Beef liver was a staple for our ancestors, who practiced nose-to-tail eating, but it’s fallen out of favor in recent years. It’s worth adding some of this offal to your weekly meal rotations, as it’s one of the most nutritionally dense foods on the planet.\r\n“Rich in retinol and a variety of other vitamins and minerals, liver is also the best way to ensure a good intake of vitamin B12. Because vitamin B12 depends on excellent digestion and a supply of animal-sourced foods in the diet, many people do not have adequate levels of this important vitamin. It cannot be emphasized enough how vital vitamin B12 is for good nervous system function, energy production and pain management,” says Caroline Hind mBANT CNHC, Registered Nutritional Therapist for Vitaminology. Go for traditional liver and onions, make your own paté or hide small pieces of liver in stews and cass .",
+    "titlesecond": "BERRIES",
+    "contextsecond": "Berries are one of the healthiest foods you can include in your diet. They are loaded with antioxidants which research published in BioMed Research International has found may protect your cells from free radical damage and lower your risk of disease. All berries are beneficial, but one study published in the Journal of Agricultural and Food Chemistry found blueberries, blackberries, and raspberries boasted the highest antioxidant activity of the most commonly consumed fruits. They're also a good source of fiber and packed full of vitamin C, which you need to absorb iron, heal wounds and have a functioning immune system.",
+    "titlethird": "MILK",
+    "contextthird": "It might have fallen out of favor of late, but Caroline says: “Dairy milk is an often-overlooked superfood, rich in calcium, vitamin D and protein. Research suggests that full-fat dairy foods may support better metabolic and cardiovascular health. Look for unhomogenised milk from local farms where possible for a less-processed product, and consider fermented options such as yogurt to support gut health with beneficial bacteria.”",
+    "titlefourth": "EGGS",
+    "contextfourth": "Egg yolks (the yummiest bit for some!) are a great source of vitamin D and protein. “Eggs also contain tryptophan, an amino acid that helps create serotonin. As they’re so versatile, they are a great mood-boosting addition for any time of day,” says Ellie.\r\n\r\nThey are also a great source of retinol. \"Eggs provide this form of vitamin A that is ready for use without conversion, supporting above all eye health and the immune system,\" says Caroline. They also have a readily absorbed version of vitamin B7, vitamin D, vitamin E. \"Many people are not getting enough vitamin E from their diet. Eating eggs increases intake of this fat-soluble vitamin that supports the body’s antioxidant processes to protect cells and maintain cardiovascular health,” she adds.",
+    "created_at": "2023-08-18T19:36:59.641Z",
+    "updated_at": "2023-08-18T20:04:39.658Z"
+  }
+},
+{
+  "model": "blogs.blogs",
+  "pk": 4,
+  "fields": {
+    "blog_name": "Everything You Need to Know About Organic",
+    "writer": "Kristina Castle",
+    "image": "prd3.png",
+    "addition_image": "",
+    "abstract": "Organic farming is the only way that you still can experience the real world.",
+    "summary": "The term “organic” has been in the limelight recently and a lot of “organic” products have been appearing on grocery store shelves across North America.",
+    "titlefirst": "Organic vs. Natural",
+    "contextfirst": "“Organic” and “natural” are sometimes used interchangeably; however their literal meaning and regulation are quite different. Organic foods are produced without chemical fertilizers, pesticides, growth hormones, and antibiotics — they are usually grown using renewable resources. Instead of chemical fertilizers, organic farmers use insects called “beneficial insects” as a method of pest control. In dairy, organic means that no antibiotics or hormones were given to cows the land is used for grazing and the feed has been certified. The feed also cannot contain animal byproducts. In fashion, organic clothing means that the materials are raised or grown in compliance with organic agricultural standards. When a product is labeled “organic” it is normally followed by a seal of certification normally issued by third party government agencies such as USDA. Needless to say, true “organic” products are highly regulated and the companies that sell these types of products usually offer complete disclosure and transparency.",
+    "titlesecond": "Why organic food is better",
+    "contextsecond": "Organic food is a better choice than inorganic food for numerous reasons, most importantly for human health. First off, organic food is richer in essential vitamins and minerals. Consumers would need to eat a lot more inorganic food to even come close to the nutritional content of an organic food item. The reason for this has to do with how organic and inorganic items are farmed and the type of minerals the plants are absorbing. Minerals are elements that originate in the soil and cannot be created by living things. Plants absorb minerals from the soil, and animals get their minerals from the plants or other animals they consume. Most of the minerals in our diets come directly from plants, such as fruits and vegetables, or indirectly from animal sources. Inorganic food farming is practice on large commercial scale and normally involves the use of synthetic fertilizers that contain minerals such as nitrogen, potassium, and phosphorus. These are the main minerals that a plant needs to survive and thrive and the ones found in most commercial fertilizers. With these three minerals, plants look better and the fruit lasts longer. However, unlike plants, humans and animals need a lot of other minerals in order to live healthy. Organic farmers use non-commercial fertilizers such as mineral rich chicken and cow manure mixed in with compost. This so called “green maturing” practice is more sustainable and results in a more nutritional plant.",
+    "titlethird": null,
+    "contextthird": "",
+    "titlefourth": null,
+    "contextfourth": "",
+    "created_at": "2023-08-25T12:18:38.245Z",
+    "updated_at": "2023-08-25T12:21:55.938Z"
+  }
+},
+{
+  "model": "blogs.blogs",
+  "pk": 5,
+  "fields": {
+    "blog_name": "Our Favorite Summertime Tomato",
+    "writer": "Alex Louis",
+    "image": "prd4.png",
+    "addition_image": "",
+    "abstract": "The world of nature has grown on the principles of health, ecology, and care.",
+    "summary": "Tomatoes are a favorite summer vegetable for many, and for good reason. There is nothing like a sweet juicy tomato fresh off the vine in the middle of July!",
+    "titlefirst": "Health and safety",
+    "contextfirst": "Your tomatoes will flourish with a little compost, organic fertilizer, sun and water. But there are a few pests and diseases that can hurt your precious plants. The two we most often see in the Community Kitchen Garden are the tomato hornworm and blossom end rot. Tomato hornworms are large green horned caterpillars that can eat your plants down to a stick in a matter of hours. They are very large but can blend right in with the foliage of the plant. If you find that your tomato plants now look like twigs, look really hard, and you might just find one. Blossom end rot, on the other hand, is a physiological disorder that is result of calcium deficiency in the soil. This issue is sometimes only temporary and can correct itself.",
+    "titlesecond": "Volunteers working in the Community Kitchen",
+    "contextsecond": "Some think that tomato plants should be pruned, by pinching off the suckers. The suckers are little shoots that grow from the branch crotches, or where the lateral branches grow out of the main stem. These suckers will grow into full size branches if left, but they will remain weaker than other branches and produce smaller fruit. It’s thought that pruning the suckers out will divert energy back to the main branches and increase fruit size. Your tomato plants will produce tomatoes either way. But it could be a fun experiment",
+    "titlethird": null,
+    "contextthird": "",
+    "titlefourth": null,
+    "contextfourth": "",
+    "created_at": "2023-08-25T12:27:27.837Z",
+    "updated_at": "2023-08-25T12:27:27.837Z"
+  }
+},
+{
+  "model": "blogs.blogs",
+  "pk": 6,
+  "fields": {
+    "blog_name": "Health Benefits of Wild Carrots",
+    "writer": "Christina John",
+    "image": "prd5.png",
+    "addition_image": "",
+    "abstract": "This is the place where you need to choose the natural product need.",
+    "summary": "Wild Carrot – sources, health benefits, nutrients, uses and constituents .                          Wild carrots, more commonly known as Queen Anne’s lace, is the wild progenitor of the modern day cultivated carrot.",
+    "titlefirst": "Medicinal uses for wild carrot",
+    "contextfirst": "Wild carrots are sought-after for their strong diuretic effects the promote kidney health. The plants are known to flush out excess water and prevent the onset of kidney and bladder stones. The plants also contain carmitative properties that soothe the digestive tract and help alleviate various digestive system issues such as excessive gas, diarrhea, and indigestion. According to the OM Times website, oils extracted from wild carrot seeds work well against these conditions. Likewise, wild carrots can be taken to alleviate muscle cramps and stimulate appetite.\r\n\r\nSkin diseases are no match for wild carrots as well. Wild carrot leaves are found to effectively treat skin wounds, while the seeds are shown to contain potent antioxidant and antibacterial properties that fend off wrinkles, age spots, rashes, and dry skin. Wild carrot is also known to effectively cleanse the liver and promote total detoxification.\r\n\r\nAside from this, the leaves are also known to contain porphyrin. An Agro Web entry reveals that the porphyrin compound stimulate the pituitary glands and facilitate sex hormone production, which subsequently leads to uterine stimulation. This makes the herb an ideal remedy to induce labor.\r\n\r\nWild carrots maybe used to fight stress as well. Essential oils can be added to bath water to relieve stress, relax, and promote vitality. Likewise, the herb has long been used for the treatment of leukemia and cancer.",
+    "titlesecond": "Body systems supported by wild carrot",
+    "contextsecond": "Wild carrots help eliminate excess water and maintain healthy bladder and kidneys. The herb is also beneficial in promoting digestive health and preventing any related condition. Likewise, the plant helps facilitate female sex hormone production and uterine stimulation. Wild carrots also reduce stress and promote brain health. The herb maintains healthy skin as well.",
+    "titlethird": "Ways to use wild carrot",
+    "contextthird": "Wild Carrot – sources, health benefits, nutrients, uses and constituents at NaturalPedia.com\r\nThursday, August 24, 2017 by Earl Garcia\r\n\r\n\r\nWild carrots, more commonly known as Queen Anne’s lace, is the wild progenitor of the modern day cultivated carrot. The plant is a perennial herb that is native to Southern Europe and has been naturalized across the U.S. and Canada. The seeds of the wild carrot plant are used in traditional medicine. However, an article posted on the Annie’s Remedy website noted that wild carrots are not readily available commercially, and may take seasoned gardeners to grow this herb.\r\n\r\n\r\nList of known nutrients\r\nAccording to an Alternative Nature Online Herbal article, wild carrots contain an extensive number of potent components that promote the body’s overall well being. These constituents include:\r\n\r\nAcetone\r\nAcetyl Choline\r\nAlpha Linolenic Acid\r\nAlpha Pinene\r\nAlpha Tocopherol\r\nApigenin\r\nArachidonic Acid\r\nArginine\r\nAsarone\r\nAscorbic Acid\r\nBergapten\r\nBeta-Carotene\r\nBeta-Sitosterol\r\nCaffeic Acid\r\nCamphor\r\nChlorogenic Acid\r\nChlorophyll\r\nChrysin\r\nCitral\r\nCitric Acid\r\nCoumarin\r\nElemicin\r\nEsculetin\r\nEthanol\r\nEugenol\r\nFalcarinol\r\nFerulic Acid\r\nFolacin\r\nFormic Acid\r\nFructose\r\nGamma Linolenic Acid\r\nGeraniol\r\nGlutamine\r\nGlycine\r\nHistidine\r\nKaempferol\r\nLecithin\r\nLimonene\r\nLinoleic Acid\r\nLithium\r\nLupeol\r\nLutein\r\nLuteolin\r\nLycopene\r\nMagnesium\r\nManganese\r\nMethionine\r\nMyrcene\r\nMyricetin\r\nMyristicin\r\nNiacin\r\nOleic Acid\r\nPantothenic Acid\r\nPectin\r\nPhenylalanine\r\nPotassium\r\nPsoralen\r\nQuercetin\r\nScopoletin\r\nStigmasterol\r\nTerpinen-4-ol\r\nThiamin\r\nTryptophan\r\nTyrosine\r\nUmbelliferone\r\nXanthotoxin\r\nMedicinal uses for wild carrot\r\nWild carrots are sought-after for their strong diuretic effects the promote kidney health. The plants are known to flush out excess water and prevent the onset of kidney and bladder stones. The plants also contain carmitative properties that soothe the digestive tract and help alleviate various digestive system issues such as excessive gas, diarrhea, and indigestion. According to the OM Times website, oils extracted from wild carrot seeds work well against these conditions. Likewise, wild carrots can be taken to alleviate muscle cramps and stimulate appetite.\r\n\r\nSkin diseases are no match for wild carrots as well. Wild carrot leaves are found to effectively treat skin wounds, while the seeds are shown to contain potent antioxidant and antibacterial properties that fend off wrinkles, age spots, rashes, and dry skin. Wild carrot is also known to effectively cleanse the liver and promote total detoxification.\r\n\r\nAside from this, the leaves are also known to contain porphyrin. An Agro Web entry reveals that the porphyrin compound stimulate the pituitary glands and facilitate sex hormone production, which subsequently leads to uterine stimulation. This makes the herb an ideal remedy to induce labor.\r\n\r\nWild carrots maybe used to fight stress as well. Essential oils can be added to bath water to relieve stress, relax, and promote vitality. Likewise, the herb has long been used for the treatment of leukemia and cancer.\r\n\r\nBody systems supported by wild carrot\r\nWild carrots help eliminate excess water and maintain healthy bladder and kidneys. The herb is also beneficial in promoting digestive health and preventing any related condition. Likewise, the plant helps facilitate female sex hormone production and uterine stimulation. Wild carrots also reduce stress and promote brain health. The herb maintains healthy skin as well.\r\n\r\nWays to use wild carrot\r\nThe roots of wild carrot can be cooked in the same manner as regular carrots. Just as the roots, wild carrot’s flowers and small, eye-shaped fruits are edible. The flowers and fruits give off a peppery scent with hints of coriander and carrot. The fruits can be dried and used as seasoning. Once dried, the fruits slightly loose its distinct aroma, but grinding them will bring back the strong, pungent scent. Ground wild carrot fruits can be sprinkled on top of carrot cake or creme brulee, or tossed into salads. According to the Food 52 website, ground wild carrot fruits can also be infused in cocktails such as cognac apéritif.",
+    "titlefourth": null,
+    "contextfourth": "",
+    "created_at": "2023-08-25T12:34:54.588Z",
+    "updated_at": "2023-08-25T12:34:54.588Z"
+  }
+},
+{
+  "model": "blogs.blogs",
+  "pk": 7,
+  "fields": {
+    "blog_name": "Superfood You Should Eat Freshly",
+    "writer": "Christina John",
+    "image": "prd6.png",
+    "addition_image": "",
+    "abstract": "No use of any chemicals you will end up with fresh and organic vegetables.",
+    "summary": "Superfood is a marketing term, and in reality, the best diet is one that is balanced. But some foods stand out more than others for their sterling nutritional profile, commonly called superfoods.",
+    "titlefirst": "Superfood You Should Eat Freshly",
+    "contextfirst": "Superfood is a marketing term, and in reality, the best diet is one that is balanced. But some foods stand out more than others for their sterling nutritional profile, commonly called superfoods. However, most scientists claim that the use of the term superfood is mostly a marketing tool, with no root in academic research.\r\n\r\nSuperfoods contain a variety of nutrients, such as antioxidants; They also have healthy fats, thought to prevent heart disease; fiber thought to prevent diabetes and digestive problems; and phytochemicals.",
+    "titlesecond": "Superfood consumption",
+    "contextsecond": "Consuming nutrient-rich foods is certainly a good idea, it’s important to remember that eating a variety of nutritious foods in the right amounts is key to a healthy diet.\r\n\r\nNow there are a lot of new products labeled as ‘superfood’ or ‘supergrain’ or ‘superfruit’. Examples of superfoods are e.g. goji berries or spirulina, which can pack a nutritional punch e.g. 100g of dried goji berries contains 4mg of vitamin A, compared to 2.5 mg in fresh carrot.\r\n\r\nResearch suggests that superfoods may support and improve overall health, and the immune system through a mix of phytochemicals and high nutrient levels. Also, support the regulation of mood by increasing serotonin level.\r\n\r\nAccording to the U.S. Department of Agriculture USDA, half of the avocado could provide 29 milligrams (mg) of magnesium. Magnesium is very important in our diet as its plays a role in regulating blood pressure and blood sugar, and magnesium deficiency is associated with a higher risk for type 2 diabetes — National Institutes of Health (NIH). Avocado also provides fiber estimated at 6.75 mg per half of the avocado, along with heart-healthy polyunsaturated and monounsaturated fat.\r\n\r\nPlease, check with your GP or Dietitian before consuming. To book individual consultations with AnaskoMed Clinical Dietitian here.",
+    "titlethird": null,
+    "contextthird": "",
+    "titlefourth": null,
+    "contextfourth": "",
+    "created_at": "2023-08-25T12:42:48.397Z",
+    "updated_at": "2023-08-25T12:46:31.137Z"
+  }
+}
+]
