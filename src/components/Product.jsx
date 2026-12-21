@@ -1,6 +1,7 @@
 import { connect } from "react-redux";
 import { Link } from "react-router-dom";
 import Rating from "./Rating";
+import { API_URL } from "../config/api";
 
 function Product({ data, favorite, dispatch }) {
   const isFavorite = favorite.some((a) => a.id === data.id);
@@ -43,7 +44,10 @@ function Product({ data, favorite, dispatch }) {
         </div>
 
         <div className="shop_product_images">
-          <img src={data.image} alt={data.name} />
+          <img
+            src={new URL(data.image, API_URL).href}
+            alt={data.name}
+          />
         </div>
 
         <div className="shop_product_content">
